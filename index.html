@@ -1,0 +1,506 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Monster Arena</title>
+<meta name="claude:search" content="Monster Arena is the beta page of a mobile auto-battler with collectible heroes. See the heroes Kael and Ysolde, real screens from the Android build, a roster of thirty hero portraits, the six elemental realms, and the Android beta download with install steps. Dark fantasy look in basalt, bone and gold. Hebrew and English.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;700&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --night:#05070c; --basalt:#0d1119; --slab:#141a25; --line:rgba(243,231,207,.14);
+  --bone:#f3e7cf; --bone-dim:#b7ab95; --gold:#e9b24c; --gold-hi:#ffdf94; --gold-deep:#a8721f; --ink:#1a1206;
+  --fire:#ff6a1f; --water:#35d8d2; --nature:#6fe07a; --earth:#f0a63c; --ghost:#a8ecf2; --mystic:#b074ff;
+  --display:"Frank Ruhl Libre","Times New Roman",serif;
+  --body:"Heebo","Segoe UI",system-ui,sans-serif;
+  --gl:max(16px,env(safe-area-inset-left,0px)); --gr:max(16px,env(safe-area-inset-right,0px));
+  --wrap:1180px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--night);-webkit-text-size-adjust:100%}
+body{background:var(--night);color:var(--bone);font:400 16px/1.55 var(--body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0} ul,ol{list-style:none} img{display:block}
+a{color:inherit} button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px;border-radius:4px}
+[lang=en],.en{font-family:var(--body)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
+
+/* ---------- top bar ---------- */
+.bar{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:calc(10px + env(safe-area-inset-top,0px)) var(--gr) 10px var(--gl);transition:background-color .25s,box-shadow .25s}
+.bar.solid{background:rgba(5,7,12,.9);box-shadow:0 1px 0 var(--line)}
+.mark{font:900 21px/1 var(--display);letter-spacing:.01em;text-decoration:none;color:var(--bone);white-space:nowrap;text-shadow:0 1px 12px rgba(0,0,0,.7)}
+.mark b{color:var(--gold);font-weight:900}
+.mark{direction:ltr}
+.bar .mark{display:inline-flex;align-items:center;gap:.28em;min-height:44px}
+.bar-end{display:flex;gap:8px;align-items:center}
+.lang,.mini{min-height:44px;min-width:44px;justify-content:center;padding:0 14px;border-radius:999px;font:500 14px/1 var(--body);display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+.lang{background:rgba(5,7,12,.45);border:1px solid rgba(243,231,207,.28);color:var(--bone)}
+.mini{background:rgba(5,7,12,.45);border:1px solid var(--gold);color:var(--gold-hi);font-weight:700}
+
+/* ---------- the gold button (the game's own plate shape) ---------- */
+.gold{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 38px;
+  font:700 19px/1.1 var(--body);color:var(--ink);text-decoration:none;text-align:center;cursor:pointer;
+  background:linear-gradient(180deg,#ffe7a6 0%,#f0bd58 38%,#c98a2a 100%);
+  clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,18px 100%,0 50%);
+  filter:drop-shadow(0 8px 22px rgba(233,178,76,.28));transition:transform .15s,filter .15s}
+.gold::after{content:"";position:absolute;inset:3px;clip-path:inherit;border-top:1px solid rgba(255,255,255,.65);pointer-events:none}
+.gold:hover{transform:translateY(-2px);filter:drop-shadow(0 12px 26px rgba(233,178,76,.42))}
+.gold:active{transform:translateY(1px)}
+/* waiting state: a status plate (dark, gold outline), not a dead button */
+.gold[aria-disabled=true]{isolation:isolate;background:linear-gradient(180deg,var(--gold-hi),var(--gold) 45%,var(--gold-deep));color:var(--gold-hi);cursor:default;filter:none;transform:none}
+.gold[aria-disabled=true]::before{content:"";position:absolute;z-index:-1;inset:1.5px;background:linear-gradient(180deg,#1a2130,#10141d);
+  clip-path:polygon(17.4px 0,calc(100% - 17.4px) 0,100% 50%,calc(100% - 17.4px) 100%,17.4px 100%,0 50%)}
+.gold[aria-disabled=true]::after{display:none}
+
+/* ---------- first screen: key art ---------- */
+.key{position:relative;height:100vh;height:100svh;min-height:640px;display:flex;flex-direction:column;overflow:hidden;isolation:isolate;background:var(--night)}
+.stage{position:absolute;inset:0;z-index:-1;direction:ltr;--seam:60%}
+.sky{position:absolute;left:0;right:0;top:-10%;height:112%;background-size:cover;background-position:50% 0;background-repeat:no-repeat}
+.sky.fire{background-image:url(assets/bg_fire.jpg)}
+.sky.water{background-image:url(assets/bg_water.jpg);
+  -webkit-mask-image:linear-gradient(97deg,transparent calc(var(--seam) - 17%),#000 calc(var(--seam) + 17%));mask-image:linear-gradient(97deg,transparent calc(var(--seam) - 17%),#000 calc(var(--seam) + 17%))}
+.stage::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(5,7,12,.72) 0,rgba(5,7,12,0) 15%),
+  linear-gradient(180deg,rgba(5,7,12,0) 50%,rgba(5,7,12,.62) 63%,rgba(5,7,12,.93) 78%,var(--night) 100%)}
+.art{flex:1 1 0;min-height:0;position:relative;display:flex;justify-content:center;align-items:flex-end;padding-top:calc(58px + env(safe-area-inset-top,0px));direction:ltr;pointer-events:none}
+/* Kael stands in front on the left, Ysolde a step behind on the right; both weapons on the outside */
+.duo{position:relative;height:calc(100% - 28px);max-height:min(54svh,470px,calc((100vw - 12px)/.814));aspect-ratio:700/860;margin-bottom:28px}
+.duo::before,.duo::after{content:"";position:absolute;pointer-events:none}
+.duo::before{left:4%;width:60%;bottom:-3.2%;height:9.5%;background:radial-gradient(closest-side,rgba(0,0,0,.86),rgba(0,0,0,.5) 55%,rgba(0,0,0,0))}
+.duo::after{left:54%;width:36%;bottom:8.6%;height:5.4%;background:radial-gradient(closest-side,rgba(0,0,0,.8),rgba(0,0,0,.42) 55%,rgba(0,0,0,0))}
+.duo img{position:absolute;width:auto;max-width:none;user-select:none;-webkit-user-drag:none}
+.duo .hy{left:51.3%;bottom:11%;height:75%;filter:drop-shadow(0 0 20px rgba(53,216,210,.2))}
+.duo .hk{left:0;bottom:0;height:100%;z-index:1;filter:drop-shadow(0 0 26px rgba(255,106,31,.22))}
+.names{position:absolute;z-index:2;top:100%;left:50%;transform:translateX(-50%);width:max(100%,min(328px,calc(100vw - 32px)));margin-top:7px;display:flex;justify-content:space-between;gap:10px;
+  font-family:var(--display);line-height:1;white-space:nowrap;text-shadow:0 1px 8px #000,0 0 2px #000}
+.names span{display:inline-flex;align-items:baseline;gap:6px}
+.names b{font-weight:900;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.names i{font-style:normal;font-weight:500;font-size:12.5px;color:#ddd2bc}
+.names u{text-decoration:none;color:var(--gold-deep)}
+.embers{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.embers i{position:absolute;bottom:34%;width:3px;height:3px;border-radius:50%;background:#ffb05a;box-shadow:0 0 8px 2px rgba(255,120,40,.7);opacity:0;animation:rise 7s linear infinite}
+.embers i:nth-child(1){left:42%;animation-delay:0s}.embers i:nth-child(2){left:29%;animation-delay:1.3s;animation-duration:9s}
+.embers i:nth-child(3){left:16%;animation-delay:2.6s}.embers i:nth-child(4){left:36%;animation-delay:3.9s;animation-duration:8s}
+.embers i:nth-child(5){left:8%;animation-delay:5.1s}.embers i:nth-child(6){left:23%;animation-delay:.7s;animation-duration:10s}
+.embers i:nth-child(7){left:78%;animation-delay:2s;background:#9ff3ee;box-shadow:0 0 8px 2px rgba(53,216,210,.6);animation-duration:11s}
+.embers i:nth-child(8){left:91%;animation-delay:6s;background:#9ff3ee;box-shadow:0 0 8px 2px rgba(53,216,210,.6);animation-duration:9s}
+@keyframes rise{0%{transform:translate3d(0,0,0);opacity:0}12%{opacity:.9}80%{opacity:.5}100%{transform:translate3d(26px,-46vh,0);opacity:0}}
+@keyframes inY{from{opacity:0;transform:translate3d(-26px,8px,0)}to{opacity:1;transform:none}}
+@keyframes inK{from{opacity:0;transform:translate3d(26px,8px,0)}to{opacity:1;transform:none}}
+@keyframes up{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
+.duo .hk{animation:inY .8s .05s cubic-bezier(.2,.7,.2,1) both}
+.duo .hy{animation:inK .8s .15s cubic-bezier(.2,.7,.2,1) both}
+.names{animation:fade .6s .5s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.pitch>*{animation:up .6s cubic-bezier(.2,.7,.2,1) both}
+.pitch>*:nth-child(2){animation-delay:.08s}.pitch>*:nth-child(3){animation-delay:.16s}.pitch>*:nth-child(4){animation-delay:.24s}.pitch>*:nth-child(5){animation-delay:.32s}
+
+.pitch{position:relative;padding:0 var(--gr) calc(18px + env(safe-area-inset-bottom,0px)) var(--gl);text-align:center;padding-top:12px}
+.tag{display:inline-flex;align-items:center;gap:8px;font:700 12.5px/1 var(--body);letter-spacing:.08em;color:var(--gold-hi);text-transform:uppercase}
+.tag::before,.tag::after{content:"";width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+h1{font:900 clamp(34px,10.2vw,46px)/1.12 var(--display);margin-top:8px;text-wrap:balance;text-shadow:0 2px 24px rgba(0,0,0,.85)}
+.lead{margin:8px auto 0;max-width:30em;font-size:16px;line-height:1.45;color:#ddd2bc;text-wrap:pretty}
+.pitch .gold{margin-top:16px;width:100%;max-width:340px;padding:0 26px;font-size:clamp(16px,4.5vw,19px);white-space:nowrap}
+.stats{display:flex;justify-content:center;gap:0;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.stats li{flex:1 1 0;display:flex;align-items:baseline;justify-content:center;gap:6px;position:relative;font-size:14px;color:var(--bone-dim)}
+.stats li+li::before{content:"";position:absolute;inset-inline-start:-3px;top:50%;width:6px;height:6px;margin-top:-3px;background:var(--gold-deep);transform:rotate(45deg)}
+.stats b{font:900 27px/1 var(--display);color:var(--gold-hi)}
+
+/* ---------- shared section pieces ---------- */
+section.band{position:relative;padding:72px 0 8px}
+.head{padding-left:var(--gl);padding-right:var(--gr);max-width:var(--wrap);margin:0 auto 22px}
+.over{display:flex;align-items:center;gap:10px;font:700 12.5px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.over::after{content:"";flex:1;height:1px;background:linear-gradient(to left,transparent,var(--gold-deep))}
+[dir=ltr] .over::after{background:linear-gradient(to right,var(--gold-deep),transparent)}
+[dir=rtl] .over::after{background:linear-gradient(to left,var(--gold-deep),transparent)}
+h2{font:900 clamp(30px,8.4vw,48px)/1.14 var(--display);margin-top:12px;text-wrap:balance}
+.head p{margin-top:8px;color:var(--bone-dim);max-width:34em}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+  padding:6px var(--gr) 18px var(--gl);scroll-padding-inline:var(--gl)}
+.rail::-webkit-scrollbar{display:none}
+.rail>li{scroll-snap-align:start;flex:0 0 auto}
+.nav{display:none}
+.arrow{width:44px;height:44px;border-radius:50%;border:1px solid rgba(243,231,207,.3);background:transparent;cursor:pointer;position:relative}
+.arrow::before{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;border-top:2px solid var(--bone);border-right:2px solid var(--bone);transform:translate(-70%,-50%) rotate(45deg)}
+.arrow[data-go="-1"]::before{transform:translate(-30%,-50%) rotate(-135deg)}
+[dir=rtl] .arrow::before{transform:translate(-30%,-50%) rotate(-135deg)}
+[dir=rtl] .arrow[data-go="-1"]::before{transform:translate(-70%,-50%) rotate(45deg)}
+.js .rv{opacity:0;transform:translate3d(0,22px,0);transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+/* ---------- the game, in four real screens ---------- */
+.beats>li{width:min(52vw,240px)}
+.screen{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:9/20;
+  box-shadow:0 0 0 1px rgba(233,178,76,.45),0 0 0 5px rgba(5,7,12,.9),0 0 0 6px rgba(243,231,207,.12),0 24px 40px -18px #000,0 0 46px -12px var(--c,rgba(233,178,76,.5))}
+.screen img{width:100%;height:100%;object-fit:cover}
+.beats .num{display:flex;align-items:center;gap:10px;margin-top:20px;font:900 15px/1 var(--display);color:var(--gold-hi)}
+.beats .num::before{content:"";width:9px;height:9px;background:var(--c,var(--gold));transform:rotate(45deg);box-shadow:0 0 10px var(--c,var(--gold))}
+.beats h3{font:900 22px/1.12 var(--display);margin-top:8px}
+.beats p{margin-top:6px;color:var(--bone-dim);font-size:15px;line-height:1.45}
+
+/* ---------- heroes ---------- */
+#heroes{background:linear-gradient(180deg,rgba(13,17,25,0),var(--basalt) 14%,var(--basalt) 86%,rgba(13,17,25,0))}
+.elements{display:flex;flex-wrap:wrap;gap:8px;padding:0 var(--gr) 0 var(--gl);max-width:var(--wrap);margin:0 auto 14px}
+.elements li{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 12px 0 12px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:999px;font:500 14px/1 var(--body);color:var(--bone);background:color-mix(in srgb,var(--c) 9%,transparent)}
+.elements li::before{content:"";width:8px;height:8px;background:var(--c);transform:rotate(45deg);box-shadow:0 0 10px var(--c)}
+.roster{display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:106px;gap:12px 10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;
+  padding:6px var(--gr) 18px var(--gl);scroll-padding-inline:var(--gl)}
+.roster::-webkit-scrollbar{display:none}
+.roster li{scroll-snap-align:start;position:relative;border-radius:10px;overflow:hidden;background:#15171c;box-shadow:0 0 0 1px rgba(243,231,207,.13);transition:transform .2s,box-shadow .2s}
+.roster li:nth-child(4n+3){transform:translateY(8px)}
+.roster i{display:block;aspect-ratio:240/331;background:url(assets/heroes.jpg) 0 0/1000% 300% no-repeat;background-position:calc(var(--x)*11.1111%) calc(var(--y)*50%)}
+.roster span{position:absolute;left:0;right:0;bottom:0;padding:18px 4px 7px;text-align:center;font:700 13px/1 var(--display);letter-spacing:.09em;text-transform:uppercase;color:var(--bone);background:linear-gradient(180deg,transparent,rgba(5,7,12,.9) 62%)}
+@media (hover:hover){.roster li:hover{transform:translateY(-4px);box-shadow:0 0 0 1px var(--gold),0 14px 24px -12px #000}}
+.more{padding:4px var(--gr) 0 var(--gl);max-width:var(--wrap);margin:0 auto;color:var(--bone-dim);font-size:14.5px}
+
+/* ---------- worlds ---------- */
+.realms>li{position:relative;width:min(76vw,330px);aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#0b0e14 var(--img) 50% 22%/cover no-repeat;
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent),0 22px 36px -20px #000}
+.realms>li::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,12,.05) 45%,rgba(5,7,12,.88) 100%)}
+.realms .cap{position:absolute;z-index:1;inset-inline:18px;bottom:16px;display:grid;gap:6px;justify-items:start}
+.realms b{font:900 23px/1.05 var(--display);letter-spacing:.01em}
+.realms em{display:inline-flex;align-items:center;gap:8px;font:500 14px/1 var(--body);font-style:normal;color:var(--c)}
+.realms em::before{content:"";width:8px;height:8px;background:var(--c);transform:rotate(45deg);box-shadow:0 0 10px var(--c)}
+.floors-h{padding:26px var(--gr) 0 var(--gl);max-width:var(--wrap);margin:0 auto;font:700 18px/1.3 var(--display);color:var(--bone)}
+.floors{gap:8px}
+.floors>li{position:relative;width:112px;border-radius:9px;overflow:hidden;box-shadow:0 0 0 1px rgba(243,231,207,.14)}
+.floors i{display:block;aspect-ratio:300/390;background:url(assets/floors.jpg) 0 0/700% 100% no-repeat;background-position:calc(var(--x)*16.6667%) 0}
+.floors span{position:absolute;inset-inline-start:6px;top:6px;padding:4px 8px;border-radius:999px;background:rgba(5,7,12,.78);font:700 12px/1 var(--body);color:var(--gold-hi)}
+
+/* ---------- download ---------- */
+#get{padding-top:84px;padding-bottom:28px;scroll-margin-top:0}
+#get::before{content:"";position:absolute;inset:0 0 auto 0;height:560px;z-index:-1;background:url(assets/bg_mystic.jpg) 50% 12%/cover no-repeat;opacity:.5;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 45%,transparent);mask-image:linear-gradient(180deg,transparent,#000 22%,#000 45%,transparent)}
+.panel{position:relative;margin:0 var(--gr) 0 var(--gl);padding:26px 20px 24px;border-radius:18px;background:linear-gradient(180deg,rgba(20,26,37,.94),rgba(10,13,20,.97));
+  box-shadow:0 0 0 1px rgba(233,178,76,.4),0 30px 60px -30px #000}
+.panel::before,.panel::after{content:"";position:absolute;top:-5px;width:9px;height:9px;background:var(--gold);transform:rotate(45deg)}
+.panel::before{left:26px}.panel::after{right:26px}
+.panel h2{margin-top:0;font-size:clamp(29px,8vw,44px)}
+.panel p[data-t=gP]{margin-top:12px;color:#d6cbb6}
+.file{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.file li{padding:6px 11px;border-radius:6px;background:rgba(243,231,207,.07);border:1px solid var(--line);font:500 13.5px/1.1 var(--body);color:var(--bone)}
+.getrow{margin-top:18px;display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.getrow .gold{min-height:62px;font-size:20px}
+.quiet{color:var(--bone-dim);font-size:14.5px;text-align:center}
+.steps{counter-reset:s;margin-top:14px;display:grid;gap:14px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start;color:var(--bone)}
+.steps li::before{content:counter(s);width:34px;height:34px;display:grid;place-items:center;font:900 17px/1 var(--display);color:var(--ink);background:linear-gradient(180deg,#ffe7a6,#c98a2a);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.panel h3{margin-top:24px;font:900 19px/1.2 var(--display);color:var(--gold-hi)}
+.panel h3.how{padding-top:22px;border-top:1px solid var(--line)}
+.notes{margin-top:10px;display:grid;gap:8px}
+.notes li{position:relative;padding-inline-start:18px;color:#cfc4ae;font-size:15px}
+.notes li::before{content:"";position:absolute;inset-inline-start:2px;top:.62em;width:6px;height:6px;background:var(--gold-deep);transform:rotate(45deg)}
+footer{padding:26px var(--gr) calc(30px + env(safe-area-inset-bottom,0px)) var(--gl);text-align:center;color:#8f8676;font-size:13.5px}
+footer .mark{display:flex;align-items:center;justify-content:center;gap:.28em;min-height:44px;width:max-content;margin:0 auto 4px;font-size:18px}
+
+/* ---------- wide screens ---------- */
+@media (min-width:900px){
+  :root{--gl:max(40px,env(safe-area-inset-left,0px));--gr:max(40px,env(safe-area-inset-right,0px))}
+  .mark{font-size:24px}
+  .key{min-height:620px;max-height:980px;flex-direction:row;align-items:stretch}
+  [dir=rtl] .stage{--seam:36%} [dir=ltr] .stage{--seam:64%}
+  .sky{top:0;height:100%;background-position:50% 40%}
+  .sky.fire{right:auto;width:calc(var(--seam) + 16%)}
+  .sky.water{left:auto;width:calc(100% - var(--seam) + 16%);-webkit-mask-image:linear-gradient(94deg,transparent 4%,#000 40%);mask-image:linear-gradient(94deg,transparent 4%,#000 40%)}
+  .stage::after{background:
+    linear-gradient(180deg,rgba(5,7,12,.7) 0,rgba(5,7,12,0) 16%),
+    linear-gradient(180deg,rgba(5,7,12,0) 72%,var(--night) 100%),
+    radial-gradient(60% 46% at var(--moon-x) 0,rgba(5,7,12,.96) 0,rgba(5,7,12,.9) 55%,rgba(5,7,12,0) 100%),
+    linear-gradient(var(--scrim-dir),rgba(5,7,12,.86) 0,rgba(5,7,12,.6) 26%,rgba(5,7,12,0) 52%)}
+  [dir=rtl] .stage::after{--scrim-dir:to left;--moon-x:76%} [dir=ltr] .stage::after{--scrim-dir:to right;--moon-x:24%}
+  .art{position:absolute;inset:0;padding:84px 0 max(48px,6.5vh);justify-content:flex-start}
+  .duo{height:100%;max-height:none;margin:0;left:var(--seam);transform:translateX(-50%)}
+  .names{margin-top:10px;width:86%}.names b{font-size:15px}.names i{font-size:14px}
+  [dir=rtl] .art{--seam:36%} [dir=ltr] .art{--seam:64%}
+  .embers i{bottom:14%}
+  .pitch{align-self:center;width:min(37%,470px);margin-inline-start:max(40px,calc((100% - var(--wrap))/2 + 40px));padding:40px 0 0;text-align:start}
+  h1{font-size:clamp(44px,4.5vw,62px)}
+  .lead{margin-inline:0;font-size:18px;max-width:26em}
+  .pitch .gold{width:auto;max-width:none;min-width:280px;margin-top:26px;padding:0 38px;font-size:19px}
+  .stats{justify-content:flex-start;gap:34px;margin-top:30px;padding-top:18px;max-width:430px}
+  .stats li{flex:0 0 auto;font-size:15px}.stats li+li::before{inset-inline-start:-20px}.stats b{font-size:34px}
+  section.band{padding-top:110px}
+  .head{display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:end;margin-bottom:30px}
+  .head .over,.head h2,.head p{grid-column:1}
+  .nav{display:flex;gap:10px;grid-column:2;grid-row:1/4;align-self:end}
+  .rail,.roster,.elements,.more,.floors-h{max-width:var(--wrap);margin-left:auto;margin-right:auto}
+  .beats{overflow:visible;display:grid;grid-template-columns:repeat(4,1fr);gap:34px;max-width:1040px}
+  .beats>li{width:auto}.beats>li:nth-child(even){margin-top:56px}
+  #game .nav{display:none}
+  .roster{grid-template-rows:none;grid-auto-flow:row;grid-template-columns:repeat(10,1fr);overflow:visible}
+  #heroes .nav,#worlds .nav{display:none}
+  .roster li:nth-child(4n+3){transform:none}
+  .roster span{font-size:12px}
+  .realms{overflow:visible;display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+  .realms>li{width:auto;aspect-ratio:3/4.6;background-position:50% 30%}
+  .realms .cap{inset-inline:14px}.realms b{font-size:19px}
+  .floors{overflow:visible;display:grid;grid-template-columns:repeat(7,1fr);gap:12px}.floors>li{width:auto}
+  #get{padding-top:96px}
+  #get::before{height:700px;background-position:50% 30%}
+  .panel{max-width:1040px;margin:0 auto;padding:44px 48px 40px;display:grid;grid-template-columns:1.05fr .95fr;column-gap:52px}
+  .panel .pl,.panel .pr{min-width:0}
+  .getrow{align-items:flex-start}.getrow .gold{min-width:320px}.quiet{text-align:start}
+  .panel h3.how{margin-top:0;padding-top:0;border-top:0}
+}
+@media (max-width:379px){ .names b{letter-spacing:.12em;font-size:12.5px} .names i{font-size:12px} .names span{gap:5px} }
+@media (max-height:700px) and (max-width:899px){ .lead{display:none} h1{font-size:clamp(32px,9.6vw,42px)} }
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .embers{display:none} .js .rv{opacity:1;transform:none}
+}
+</style>
+
+<header class="bar" id="bar">
+  <a class="mark" href="#top" lang="en">Monster <b>Arena</b></a>
+  <div class="bar-end">
+    <button class="lang" id="lang" type="button">English</button>
+    <a class="mini" href="#get" data-cta="mini">Beta</a>
+  </div>
+</header>
+
+<main>
+<section class="key" id="top">
+  <div class="stage" aria-hidden="true">
+    <div class="sky fire"></div><div class="sky water"></div>
+    <div class="embers"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="art">
+    <div class="duo">
+      <img class="hy" src="assets/key_ysolde.webp" width="366" height="696" alt="Ysolde, The Tidecantor" data-alt="altY">
+      <img class="hk" src="assets/key_kael.webp" width="772" height="1480" alt="Kael, The Cinder Lancer" data-alt="altK">
+      <p class="names" lang="en" aria-hidden="true"><span><b>Kael</b><u>·</u><i>The Cinder Lancer</i></span><span><b>Ysolde</b><u>·</u><i>The Tidecantor</i></span></p>
+    </div>
+  </div>
+  <div class="pitch">
+    <p class="tag" data-t="tag">Auto-battler · Android beta</p>
+    <h1 data-t="h0">Build a team. Break the bosses.</h1>
+    <p class="lead" data-t="b0">Collect heroes, set the formation, and fire the ultimate yourself.</p>
+    <a class="gold" href="#get" data-cta="cta0">The beta is coming. What to know</a>
+    <ul class="stats">
+      <li><b>10</b><span data-t="s1">worlds</span></li>
+      <li><b>58</b><span data-t="s2">heroes</span></li>
+      <li><b>6</b><span data-t="s3">elements</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="game">
+  <div class="head rv">
+    <p class="over" data-t="gO">The game</p>
+    <h2 data-t="gT">This is what it really looks like.</h2>
+    <p data-t="gS">No mock-ups. Four screens from the current Android build.</p>
+    <div class="nav"><button class="arrow" type="button" data-go="-1" data-for="beats" data-a="prev" aria-label="Previous"></button><button class="arrow" type="button" data-go="1" data-for="beats" data-a="next" aria-label="Next"></button></div>
+  </div>
+  <ol class="rail beats" id="beats" tabindex="0">
+    <li class="rv" style="--c:var(--fire)"><figure class="screen"><img src="assets/shot_kael.jpg" width="540" height="1200" loading="lazy" alt="Hero page of Kael, The Cinder Lancer" data-alt="a1"></figure>
+      <p class="num">01</p><h3 data-t="k1">Collect heroes</h3><p data-t="p1">58 heroes across six elements. Summon them and build your team.</p></li>
+    <li class="rv" style="--c:var(--mystic)"><figure class="screen"><img src="assets/shot_battle.jpg" width="600" height="1333" loading="lazy" alt="A battle in Thornwild: the Judgement ultimate lands" data-alt="a2"></figure>
+      <p class="num">02</p><h3 data-t="k2">Let them fight</h3><p data-t="p2">Set the formation and the battle runs itself. The ultimate is yours to fire.</p></li>
+    <li class="rv" style="--c:var(--water)"><figure class="screen"><img src="assets/shot_ysolde.jpg" width="540" height="1200" loading="lazy" alt="Hero page of Ysolde, The Tidecantor" data-alt="a3"></figure>
+      <p class="num">03</p><h3 data-t="k3">Make them stronger</h3><p data-t="p3">Levels, stars and gear for every hero.</p></li>
+    <li class="rv" style="--c:var(--earth)"><figure class="screen"><img src="assets/shot_home.jpg" width="600" height="1333" loading="lazy" alt="Home camp: heroes around a fire under a great tree" data-alt="a4"></figure>
+      <p class="num">04</p><h3 data-t="k4">Come back every day</h3><p data-t="p4">A ten-world campaign, daily events and an arena.</p></li>
+  </ol>
+</section>
+
+<section class="band" id="heroes">
+  <div class="head rv">
+    <p class="over" data-t="hO">Heroes</p>
+    <h2 data-t="hH">58 heroes. Who makes your team?</h2>
+    <p data-t="hP">Thirty of them, straight from the game.</p>
+    <div class="nav"><button class="arrow" type="button" data-go="-1" data-for="roster" data-a="prev" aria-label="Previous"></button><button class="arrow" type="button" data-go="1" data-for="roster" data-a="next" aria-label="Next"></button></div>
+  </div>
+  <ul class="elements rv" id="elements" aria-label="Elements">
+    <li style="--c:var(--fire)" data-t="e0">Fire</li><li style="--c:var(--water)" data-t="e1">Water</li><li style="--c:var(--nature)" data-t="e2">Nature</li>
+    <li style="--c:var(--earth)" data-t="e3">Earth</li><li style="--c:var(--mystic)" data-t="e5">Mystic</li><li style="--c:var(--ghost)" data-t="e4">Ghost</li>
+  </ul>
+  <ul class="roster" id="roster" tabindex="0"></ul>
+  <p class="more rv" data-t="hM">The rest are waiting inside the game.</p>
+</section>
+
+<section class="band" id="worlds">
+  <div class="head rv">
+    <p class="over" data-t="wO">Worlds</p>
+    <h2 data-t="wH">Ten worlds. A boss at every gate.</h2>
+    <p data-t="wP">Every world has its own monsters, its own arena and a boss waiting at the end.</p>
+    <div class="nav"><button class="arrow" type="button" data-go="-1" data-for="realms" data-a="prev" aria-label="Previous"></button><button class="arrow" type="button" data-go="1" data-for="realms" data-a="next" aria-label="Next"></button></div>
+  </div>
+  <ul class="rail realms" id="realms" tabindex="0">
+    <li class="rv" style="--c:var(--fire);--img:url(assets/bg_fire.jpg)"><div class="cap"><b lang="en">Ember Rift</b><em data-t="e0">Fire</em></div></li>
+    <li class="rv" style="--c:var(--water);--img:url(assets/bg_water.jpg)"><div class="cap"><b lang="en">Drowned Reef</b><em data-t="e1">Water</em></div></li>
+    <li class="rv" style="--c:var(--nature);--img:url(assets/bg_nature.jpg)"><div class="cap"><b lang="en">Thornwild</b><em data-t="e2">Nature</em></div></li>
+    <li class="rv" style="--c:var(--earth);--img:url(assets/bg_earth.jpg)"><div class="cap"><b lang="en">Dune Spire</b><em data-t="e3">Earth</em></div></li>
+    <li class="rv" style="--c:var(--ghost);--img:url(assets/bg_ghost.jpg)"><div class="cap"><b lang="en">Veil of Mourning</b><em data-t="e4">Ghost</em></div></li>
+    <li class="rv" style="--c:var(--mystic);--img:url(assets/bg_mystic.jpg)"><div class="cap"><b lang="en">Crystal Abyss</b><em data-t="e5">Mystic</em></div></li>
+  </ul>
+  <p class="floors-h rv" data-t="fH">And inside, every world fights on its own floor.</p>
+  <ul class="rail floors" id="floors" tabindex="0" aria-label="Arenas">
+    <li style="--x:0"><i role="img" aria-label="World 4"></i><span data-t="w4">World 4</span></li>
+    <li style="--x:1"><i role="img" aria-label="World 5"></i><span data-t="w5">World 5</span></li>
+    <li style="--x:2"><i role="img" aria-label="World 6"></i><span data-t="w6">World 6</span></li>
+    <li style="--x:3"><i role="img" aria-label="World 7"></i><span data-t="w7">World 7</span></li>
+    <li style="--x:4"><i role="img" aria-label="World 8"></i><span data-t="w8">World 8</span></li>
+    <li style="--x:5"><i role="img" aria-label="World 9"></i><span data-t="w9">World 9</span></li>
+    <li style="--x:6"><i role="img" aria-label="World 10"></i><span data-t="w10">World 10</span></li>
+  </ul>
+</section>
+
+<section class="band" id="get">
+  <div class="panel rv">
+    <div class="pl">
+      <h2 data-t="gH">Download. Play. Tell it straight.</h2>
+      <p data-t="gP">An early Android beta, a long way from a store release. What matters: where you got stuck, what broke and what felt unfinished.</p>
+      <ul class="file" aria-label="File">
+        <li lang="en">Android</li><li lang="en">APK</li><li data-t="f1">About 1 GB</li><li data-t="f2">Game UI in English</li><li data-t="f3">No real payments</li>
+      </ul>
+      <div class="getrow"><a class="gold" id="dl" aria-disabled="true">Build 18 is on its way</a><p class="quiet" id="dlNote">The link will show up here as soon as the build is up.</p></div>
+    </div>
+    <div class="pr">
+      <h3 class="how" data-t="iH">How to install</h3>
+      <ol class="steps">
+        <li data-t="st1">Download the APK to your Android phone. It is about 1 GB, so use Wi‑Fi.</li>
+        <li data-t="st2">Open the file and allow the install when Android asks.</li>
+        <li data-t="st3">Play 10 to 15 minutes, then say what you think.</li>
+      </ol>
+      <h3 data-t="nH">Good to know</h3>
+      <ul class="notes">
+        <li data-t="n1">Android only for now, and the game itself is in English.</li>
+        <li data-t="n2">No real payments. Nothing is for sale.</li>
+        <li data-t="n3">Progress is saved on your phone and may reset between builds.</li>
+        <li data-t="n4">A screenshot or a recording of a bug beats any description.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+<footer><a class="mark" href="#top" lang="en">Monster <b>Arena</b></a><span data-t="foot">Monster Arena is in development. Everything on this page can still change.</span></footer>
+
+<script>
+(function(){
+"use strict";
+/* ---------- words ---------- */
+var T={
+ en:{mini:"Download",miniW:"Beta",tag:"Auto-battler · Android beta",
+  h0:"Build a team. Break the bosses.",
+  b0:"Collect heroes, set the formation, and fire the ultimate yourself.",
+  cta0:"Download the beta",cta0W:"The beta is coming. What to know",s1:"worlds",s2:"heroes",s3:"elements",
+  altK:"Kael, The Cinder Lancer",altY:"Ysolde, The Tidecantor",
+  gO:"The game",gT:"This is what it really looks like.",gS:"No mock-ups. Four screens from the current Android build.",
+  k1:"Collect heroes",p1:"58 heroes across six elements. Summon them and build your team.",
+  k2:"Let them fight",p2:"Set the formation and the battle runs itself. The ultimate is yours to fire.",
+  k3:"Make them stronger",p3:"Levels, stars and gear for every hero.",
+  k4:"Come back every day",p4:"A ten-world campaign, daily events and an arena.",
+  a1:"Hero page of Kael, The Cinder Lancer",a2:"A battle in Thornwild: the Judgement ultimate lands",a3:"Hero page of Ysolde, The Tidecantor",a4:"Home camp: heroes around a fire under a great tree",
+  hO:"Heroes",hH:"58 heroes. Who makes your team?",hP:"Thirty of them, straight from the game.",hM:"The rest are waiting inside the game.",
+  e0:"Fire",e1:"Water",e2:"Nature",e3:"Earth",e4:"Ghost",e5:"Mystic",elements:"Elements",
+  wO:"Worlds",wH:"Ten worlds. A boss at every gate.",wP:"Every world has its own monsters, its own arena and a boss waiting at the end.",
+  fH:"And inside, every world fights on its own floor.",
+  w4:"World 4",w5:"World 5",w6:"World 6",w7:"World 7",w8:"World 8",w9:"World 9",w10:"World 10",arenas:"Arenas",
+  gH:"Download. Play. Tell it straight.",
+  gP:"An early Android beta, a long way from a store release. What matters: where you got stuck, what broke and what felt unfinished.",
+  f1:"About 1 GB",f2:"Game UI in English",f3:"No real payments",file:"File",iH:"How to install",
+  dl:"Download the APK",dlWait:"Build 18 is on its way",
+  dlNote:"The link will show up here as soon as the build is up.",dlMeta:"APK for Android, about 1 GB",
+  st1:"Download the APK to your Android phone. It is about 1 GB, so use Wi‑Fi.",
+  st2:"Open the file and allow the install when Android asks.",
+  st3:"Play 10 to 15 minutes, then say what you think.",
+  nH:"Good to know",
+  n1:"Android only for now, and the game itself is in English.",
+  n2:"No real payments. Nothing is for sale.",
+  n3:"Progress is saved on your phone and may reset between builds.",
+  n4:"A screenshot or a recording of a bug beats any description.",
+  foot:"Monster Arena is in development. Everything on this page can still change.",
+  other:"עברית",prev:"Previous",next:"Next"},
+ he:{mini:"להורדה",miniW:"הבטא",tag:"Auto-battler · בטא לאנדרואיד",
+  h0:"בונים קבוצה. שוברים בוסים.",
+  b0:"אוספים גיבורים, מסדרים מערך, ואת האולטימייט משחררים אתם.",
+  cta0:"תורידו את הבטא",cta0W:"הבטא בדרך. מה צריך לדעת",s1:"עולמות",s2:"גיבורים",s3:"אלמנטים",
+  altK:"Kael, The Cinder Lancer",altY:"Ysolde, The Tidecantor",
+  gO:"המשחק",gT:"ככה זה נראה באמת.",gS:"בלי הדמיות. ארבעה מסכים ישר מהבילד.",
+  k1:"אוספים גיבורים",p1:"58 גיבורים בשישה אלמנטים. אוספים אותם ובונים קבוצה.",
+  k2:"נותנים להם להילחם",p2:"מסדרים מערך והקרב רץ לבד. את האולטימייט משחררים אתם.",
+  k3:"מחזקים אותם",p3:"רמות, כוכבים וציוד לכל גיבור.",
+  k4:"חוזרים כל יום",p4:"קמפיין של עשרה עולמות, אירועים יומיים וזירה.",
+  a1:"מסך הגיבור של Kael, The Cinder Lancer",a2:"קרב ב‑Thornwild: האולטימייט Judgement נוחת",a3:"מסך הגיבור של Ysolde, The Tidecantor",a4:"מסך הבית: גיבורים סביב מדורה מתחת לעץ ענק",
+  hO:"הגיבורים",hH:"58 גיבורים. את מי לוקחים?",hP:"שלושים מהם, ישר מתוך המשחק.",hM:"את השאר תפגשו בפנים.",
+  e0:"אש",e1:"מים",e2:"טבע",e3:"אדמה",e4:"רוחות",e5:"מיסטי",elements:"אלמנטים",
+  wO:"העולמות",wH:"עשרה עולמות. בכל שער מחכה בוס.",wP:"בכל עולם מפלצות משלו, זירה משלו ובוס שמחכה בסוף.",
+  fH:"ובפנים, כל עולם נלחם על רצפה משלו.",
+  w4:"עולם 4",w5:"עולם 5",w6:"עולם 6",w7:"עולם 7",w8:"עולם 8",w9:"עולם 9",w10:"עולם 10",arenas:"זירות",
+  gH:"תורידו. תשחקו. תגידו את האמת.",
+  gP:"בטא מוקדמת לאנדרואיד, עוד רחוקה מהחנות. מה שחשוב לשמוע: איפה נתקעתם, מה נשבר ומה הרגיש לא גמור.",
+  f1:"בערך \u20661 GB\u2069",f2:"המשחק באנגלית",f3:"בלי תשלומים אמיתיים",file:"הקובץ",iH:"איך מתקינים",
+  dl:"תורידו את ה‑APK",dlWait:"Build 18 בדרך",
+  dlNote:"הקישור יופיע כאן ברגע שהבילד יעלה.",dlMeta:"APK לאנדרואיד, בערך \u20661 GB\u2069",
+  st1:"מורידים את ה‑APK לטלפון אנדרואיד. הקובץ שוקל בערך \u20661 GB\u2069, אז עדיף ב‑Wi‑Fi.",
+  st2:"פותחים את הקובץ ומאשרים התקנה כשאנדרואיד שואל.",
+  st3:"משחקים \u206610–15\u2069 דקות וכותבים מה חשבתם.",
+  nH:"כדאי לדעת",
+  n1:"כרגע אנדרואיד בלבד, והמשחק עצמו באנגלית.",
+  n2:"אין תשלומים אמיתיים. לא קונים כלום.",
+  n3:"ההתקדמות נשמרת על הטלפון, ויכול להיות שתתאפס בין בילדים.",
+  n4:"צילום מסך או הקלטה של באג שווים יותר מכל תיאור.",
+  foot:"Monster Arena בפיתוח. כל מה שכאן עוד יכול להשתנות.",
+  other:"English",prev:"הקודם",next:"הבא"}
+};
+/* Hebrew overrides: put a new headline here (h0) without touching the table above. */
+var HE2={};
+for(var hk in HE2) T.he[hk]=HE2[hk];
+var root=document.documentElement, lang="he";
+root.classList.add("js");
+try{var s=localStorage.getItem("ma_lang"); if(s==="he"||s==="en") lang=s;}catch(e){}
+var reduce=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+var DL="";   /* the APK link; empty until the build is up */
+function dl(){
+  var a=document.getElementById("dl"); if(!a) return;
+  if(DL){ a.href=DL; a.target="_blank"; a.rel="noopener"; a.removeAttribute("aria-disabled"); a.textContent=T[lang].dl; }
+  else { a.removeAttribute("href"); a.setAttribute("aria-disabled","true"); a.textContent=T[lang].dlWait; }
+  var nt=document.getElementById("dlNote"); if(nt) nt.textContent=T[lang][DL?"dlMeta":"dlNote"];
+  var c=document.querySelectorAll("[data-cta]");      /* top calls-to-action promise a download only when there is one */
+  for(var i=0;i<c.length;i++) c[i].textContent=T[lang][c[i].getAttribute("data-cta")+(DL?"":"W")];
+}
+function words(){
+  root.lang=lang; root.dir=lang==="he"?"rtl":"ltr";
+  var d=T[lang], n=document.querySelectorAll("[data-t]"), i, k;
+  for(i=0;i<n.length;i++){ k=n[i].getAttribute("data-t"); if(d[k]) n[i].textContent=d[k]; }
+  n=document.querySelectorAll("[data-alt]");
+  for(i=0;i<n.length;i++){ k=n[i].getAttribute("data-alt"); if(d[k]) n[i].alt=d[k]; }
+  n=document.querySelectorAll("[data-a]");
+  for(i=0;i<n.length;i++) n[i].setAttribute("aria-label",d[n[i].getAttribute("data-a")]);
+  n=document.querySelectorAll("#floors li");
+  for(i=0;i<n.length;i++) n[i].firstElementChild.setAttribute("aria-label",d["w"+(i+4)]);
+  document.getElementById("elements").setAttribute("aria-label",d.elements);
+  document.getElementById("floors").setAttribute("aria-label",d.arenas);
+  var lb=document.getElementById("lang"); lb.textContent=d.other; lb.setAttribute("lang",lang==="he"?"en":"he");
+  dl();
+}
+/* ---------- roster: thirty real portraits from one sprite ---------- */
+(function(){
+  var names="Brond Cinder Garrick Hale Ivara Kora Mirelle Moth Nerio Oriel Thalos Thistle Tolan Vael Vesk Zephra Bramwell Brine Dirge Lysa Magnar Orrin Quarra Solenne Grael Mabryn Malvoren Nocthel Ondine Ysolde".split(" ");
+  var order=[29,0,12,7,4,26,15,22,8,18,1,10,27,3,21,9,24,13,5,28,2,16,23,6,19,11,25,14,20,17], ul=document.getElementById("roster");
+  for(var i=0;ul&&i<order.length;i++){ var n=order[i], li=document.createElement("li"), im=document.createElement("i"), sp=document.createElement("span");
+    li.style.setProperty("--x",n%10); li.style.setProperty("--y",Math.floor(n/10)); li.setAttribute("lang","en");
+    im.setAttribute("role","img"); im.setAttribute("aria-label",names[n]); sp.textContent=names[n]; sp.setAttribute("aria-hidden","true");
+    li.appendChild(im); li.appendChild(sp); ul.appendChild(li); }
+})();
+words();
+document.getElementById("lang").addEventListener("click",function(){
+  lang=lang==="he"?"en":"he"; try{localStorage.setItem("ma_lang",lang);}catch(e){} words();
+});
+/* ---------- side scrollers ---------- */
+var ar=document.querySelectorAll(".arrow");
+for(var j=0;j<ar.length;j++) ar[j].addEventListener("click",function(){
+  var el=document.getElementById(this.getAttribute("data-for")), go=+this.getAttribute("data-go")*(root.dir==="rtl"?-1:1);
+  if(el) el.scrollBy({left:go*el.clientWidth*.8,behavior:reduce?"auto":"smooth"}); });
+/* ---------- reveal on scroll, solid bar after the first screen ---------- */
+var rv=document.querySelectorAll(".rv"), bar=document.getElementById("bar"), q;
+if("IntersectionObserver" in window && !reduce){
+  var io=new IntersectionObserver(function(es){ for(var i=0;i<es.length;i++) if(es[i].isIntersecting){ es[i].target.classList.add("in"); io.unobserve(es[i].target); } },{rootMargin:"0px 0px -8% 0px",threshold:.08});
+  for(q=0;q<rv.length;q++) io.observe(rv[q]);
+} else { for(q=0;q<rv.length;q++) rv[q].classList.add("in"); }
+if("IntersectionObserver" in window){
+  new IntersectionObserver(function(es){ bar.classList.toggle("solid",!es[0].isIntersecting); },{rootMargin:"-70px 0px 0px 0px",threshold:.12}).observe(document.getElementById("top"));
+}
+})();
+</script>
+</body></html>
