@@ -147,24 +147,25 @@ function load(){
   btn.disabled=true; msg.hidden=true; failed=0; asked=0;
   var now=new Date(), today=iso(now), days=[], i;
   for(i=6;i>=0;i--){ var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i); days.push(d); }
-  var weekStart=iso(days[0]);
 
-  var jobs=[
-    count(PAGE,"start="+today+"&end="+today),
-    count(PAGE,"start="+weekStart+"&end="+today),
-    count(PAGE,""),
-    count(EV.dl,""), count(EV.main,""), count(EV.mini,"")
-  ];
-  for(i=0;i<days.length;i++) jobs.push(count(PAGE,"start="+iso(days[i])+"&end="+iso(days[i])));
+  /* "from this day until now" for each of the seven days; a day's own count is the difference
+     between it and the next day, so it does not depend on how the counter treats an end date */
+  var jobs=[ count(PAGE,""), count(EV.dl,""), count(EV.main,""), count(EV.mini,"") ];
+  for(i=0;i<days.length;i++) jobs.push(count(PAGE,"start="+iso(days[i])));
 
   Promise.all(jobs).then(function(r){
-    show("v-today",r[0]); show("v-week",r[1]); show("v-all",r[2]);
-    show("d-all",r[3]); show("c-main",r[4]); show("c-mini",r[5]);
+    var since=r.slice(4), perDay=[], k;
+    for(k=0;k<since.length;k++){
+      var nxt=(k+1<since.length)?since[k+1]:0;
+      perDay.push((since[k]==null||nxt==null)?null:Math.max(0,since[k]-nxt));
+    }
+    show("v-today",since[since.length-1]); show("v-week",since[0]); show("v-all",r[0]);
+    show("d-all",r[1]); show("c-main",r[2]); show("c-mini",r[3]);
     var conv=document.getElementById("conv");
-    if(r[2]&&r[3]!=null) conv.textContent=(r[3]/r[2]*100).toFixed(1).replace(/\.0$/,"")+"% מהכניסות לאתר";
-    else if(r[3]===0) conv.textContent="עוד אין הורדות";
+    if(r[0]&&r[1]!=null) conv.textContent=(r[1]/r[0]*100).toFixed(1).replace(/\.0$/,"")+"% מהכניסות לאתר";
+    else if(r[1]===0) conv.textContent="עוד אין הורדות";
     else conv.textContent="–";
-    chart(days,r.slice(6));
+    chart(days,perDay);
     document.getElementById("when").textContent="נבדק לאחרונה: "+now.toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"});
     if(failed){
       msg.hidden=false; msg.textContent="";
