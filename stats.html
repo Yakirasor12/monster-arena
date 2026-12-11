@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Monster Arena · נתוני האתר</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=Heebo:wght@400;500;700&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --night:#05070c; --slab:#111722; --line:rgba(243,231,207,.14);
+  --bone:#f3e7cf; --dim:#b7ab95; --gold:#e9b24c; --gold-hi:#ffdf94; --ok:#6fe07a; --warn:#ff8a5c;
+  --display:"Frank Ruhl Libre","Times New Roman",serif;
+  --body:"Heebo","Segoe UI",system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--night)}
+body{margin:0;background:var(--night);color:var(--bone);font:400 16px/1.5 var(--body);
+  padding:calc(20px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(32px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+main{max-width:760px;margin:0 auto}
+h1{font:900 30px/1.15 var(--display);margin:0}
+h1 span{color:var(--gold)}
+.sub{margin:6px 0 0;color:var(--dim);font-size:15px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:22px}
+button{font:700 15px/1 var(--body);color:var(--gold-hi);background:transparent;border:1px solid var(--gold);border-radius:999px;min-height:44px;padding:0 20px;cursor:pointer}
+button:hover{background:rgba(233,178,76,.12)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+button[disabled]{opacity:.5;cursor:default}
+h2{font:700 13px/1 var(--body);letter-spacing:.06em;color:var(--gold);margin:28px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card{background:var(--slab);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;min-width:0}
+.card b{display:block;font:900 34px/1 var(--display);color:var(--gold-hi);direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.card span{display:block;margin-top:6px;color:var(--dim);font-size:14px}
+.big{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.big b{font-size:46px}
+.big small{display:block;color:var(--dim);font-size:14px;margin-top:4px}
+.big .title{font:700 18px/1.2 var(--body);color:var(--bone)}
+.rows{background:var(--slab);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row p{margin:0;min-width:0}
+.row small{display:block;color:var(--dim);font-size:13px}
+.row b{font:900 24px/1 var(--display);color:var(--gold-hi);direction:ltr;font-variant-numeric:tabular-nums}
+.chart{background:var(--slab);border:1px solid var(--line);border-radius:14px;padding:16px 12px 10px;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:190px}
+.bar{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
+.bar i{display:block;width:100%;max-width:44px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--gold-hi),var(--gold));min-height:3px}
+.bar em{font:700 13px/1 var(--body);font-style:normal;color:var(--bone);margin-bottom:5px;direction:ltr}
+.bar span{font-size:12px;color:var(--dim);margin-top:6px;white-space:nowrap}
+.note{margin-top:22px;color:var(--dim);font-size:14px}
+.note li{margin-bottom:4px}
+.note ul{margin:6px 0 0;padding-inline-start:1.1em}
+#msg{margin:0 0 16px;padding:12px 14px;border-radius:12px;border:1px solid var(--warn);color:var(--bone);background:rgba(255,138,92,.1);font-size:15px}
+#msg b{color:var(--warn)}
+a{color:var(--gold-hi)}
+@media (max-width:420px){ .card b{font-size:28px} .big b{font-size:40px} h1{font-size:26px} }
+@media (prefers-reduced-motion:no-preference){ .bar i{transition:height .5s cubic-bezier(.2,.7,.2,1)} }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div>
+      <h1>Monster <span>Arena</span></h1>
+      <p class="sub">נתוני האתר: כניסות, לחיצות והורדות</p>
+    </div>
+    <button id="again" type="button">לרענן</button>
+  </div>
+
+  <p id="msg" hidden></p>
+
+  <h2>כניסות לאתר</h2>
+  <div class="grid">
+    <div class="card"><b id="v-today">–</b><span>היום</span></div>
+    <div class="card"><b id="v-week">–</b><span>7 ימים אחרונים</span></div>
+    <div class="card"><b id="v-all">–</b><span>סך הכול</span></div>
+  </div>
+
+  <h2>הורדות</h2>
+  <div class="grid">
+    <div class="card big">
+      <div><p class="title" style="margin:0">לחיצות על הורדת ה‑APK</p><small id="conv">–</small></div>
+      <b id="d-all">–</b>
+    </div>
+  </div>
+
+  <h2>לחיצות על כפתורים באתר</h2>
+  <div class="rows">
+    <div class="row"><p>הכפתור הגדול במסך הראשון<small>מוביל לחלק ההורדה</small></p><b id="c-main">–</b></div>
+    <div class="row"><p>הכפתור הקטן בסרגל העליון<small>מוביל לחלק ההורדה</small></p><b id="c-mini">–</b></div>
+  </div>
+
+  <h2>כניסות לפי יום</h2>
+  <div class="chart" id="chart" role="img" aria-label="כניסות לאתר בשבעת הימים האחרונים"></div>
+
+  <div class="note">
+    <ul>
+      <li>המספרים מתעדכנים באיחור של עד ארבע שעות.</li>
+      <li>נספרות כניסות, לא אנשים שונים. גם הכניסות שלך נספרות.</li>
+      <li>מי שגולש עם חוסם פרסומות לא נספר.</li>
+      <li>הפירוט המלא: <a href="https://monsterarena.goatcounter.com" rel="noopener">לוח הבקרה של GoatCounter</a></li>
+    </ul>
+    <p id="when" style="margin:10px 0 0"></p>
+  </div>
+</main>
+
+<script>
+(function(){
+"use strict";
+/* Reads only GoatCounter's public counter (no key, no login). It works after the site setting
+   "Allow adding visitor counts on your website" is switched on in GoatCounter. */
+var BASE="https://monsterarena.goatcounter.com/counter/";
+var PAGE="/monster-arena";               /* the landing page, as GoatCounter names it */
+var EV={main:"cta-cta0",mini:"cta-mini",dl:"download-apk"};
+var failed=0, asked=0;
+
+function iso(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function num(s){ var n=parseInt(String(s==null?"":s).replace(/[^0-9]/g,""),10); return isNaN(n)?0:n; }
+function show(id,n){ var e=document.getElementById(id); if(e) e.textContent=(n==null)?"–":n.toLocaleString("en-US"); }
+
+/* one number; a path with no hits yet answers 404, which simply means zero */
+function count(path,q){
+  asked++;
+  var url=BASE+encodeURIComponent(path)+".json"+(q?"?"+q:"");
+  return fetch(url,{cache:"no-store"}).then(function(r){
+    if(r.status===404) return 0;
+    if(!r.ok) throw new Error("status "+r.status);
+    return r.json().then(function(j){ return num(j.count); });
+  }).catch(function(){ failed++; return null; });
+}
+
+function chart(days,vals){
+  var box=document.getElementById("chart"), max=1, i;
+  for(i=0;i<vals.length;i++) if(vals[i]>max) max=vals[i];
+  box.textContent="";
+  var names=["א׳","ב׳","ג׳","ד׳","ה׳","ו׳","ש׳"];
+  for(i=0;i<days.length;i++){
+    var v=vals[i], col=document.createElement("div"), em=document.createElement("em"), bar=document.createElement("i"), lab=document.createElement("span");
+    col.className="bar"; em.textContent=(v==null)?"–":v; bar.style.height=((v||0)/max*100)+"%";
+    lab.textContent=names[days[i].getDay()]+" "+days[i].getDate()+"/"+(days[i].getMonth()+1);
+    col.appendChild(em); col.appendChild(bar); col.appendChild(lab); box.appendChild(col);
+  }
+}
+
+function load(){
+  var btn=document.getElementById("again"), msg=document.getElementById("msg");
+  btn.disabled=true; msg.hidden=true; failed=0; asked=0;
+  var now=new Date(), today=iso(now), days=[], i;
+  for(i=6;i>=0;i--){ var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i); days.push(d); }
+  var weekStart=iso(days[0]);
+
+  var jobs=[
+    count(PAGE,"start="+today+"&end="+today),
+    count(PAGE,"start="+weekStart+"&end="+today),
+    count(PAGE,""),
+    count(EV.dl,""), count(EV.main,""), count(EV.mini,"")
+  ];
+  for(i=0;i<days.length;i++) jobs.push(count(PAGE,"start="+iso(days[i])+"&end="+iso(days[i])));
+
+  Promise.all(jobs).then(function(r){
+    show("v-today",r[0]); show("v-week",r[1]); show("v-all",r[2]);
+    show("d-all",r[3]); show("c-main",r[4]); show("c-mini",r[5]);
+    var conv=document.getElementById("conv");
+    if(r[2]&&r[3]!=null) conv.textContent=(r[3]/r[2]*100).toFixed(1).replace(/\.0$/,"")+"% מהכניסות לאתר";
+    else if(r[3]===0) conv.textContent="עוד אין הורדות";
+    else conv.textContent="–";
+    chart(days,r.slice(6));
+    document.getElementById("when").textContent="נבדק לאחרונה: "+now.toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"});
+    if(failed){
+      msg.hidden=false; msg.textContent="";
+      var b=document.createElement("b"); b.textContent=(failed===asked)?"לא הצלחתי לקרוא את המספרים. ":"חלק מהמספרים לא נטענו. ";
+      msg.appendChild(b);
+      msg.appendChild(document.createTextNode((failed===asked)
+        ? "צריך להפעיל ב‑GoatCounter את ההגדרה \"Allow adding visitor counts on your website\" (Settings), ולבדוק שחוסם פרסומות לא עוצר את העמוד."
+        : "נסו לרענן בעוד דקה."));
+    }
+    btn.disabled=false;
+  });
+}
+document.getElementById("again").addEventListener("click",load);
+load();
+})();
+</script>
+</body>
+</html>
