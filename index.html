@@ -253,7 +253,7 @@ footer .mark{display:flex;align-items:center;justify-content:center;gap:.28em;mi
 <header class="bar" id="bar">
   <a class="mark" href="#top" lang="en">Monster <b>Arena</b></a>
   <div class="bar-end">
-    <button class="lang" id="lang" type="button">English</button>
+    <button class="lang" id="lang" type="button" hidden>English</button>
     <a class="mini" href="#get" data-cta="mini">Beta</a>
   </div>
 </header>
@@ -446,9 +446,9 @@ var T={
 /* Hebrew overrides: put a new headline here (h0) without touching the table above. */
 var HE2={};
 for(var hk in HE2) T.he[hk]=HE2[hk];
-var root=document.documentElement, lang="he";
+var root=document.documentElement, lang="en";   /* English only for now; the Hebrew table stays for later */
 root.classList.add("js");
-try{var s=localStorage.getItem("ma_lang"); if(s==="he"||s==="en") lang=s;}catch(e){}
+
 var reduce=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 var DL="";   /* the APK link; empty until the build is up */
 function dl(){
