@@ -402,7 +402,7 @@ var T={
   dl:"Download the APK",dlWait:"Build 18 is on its way",
   dlNote:"The link will show up here as soon as the build is up.",dlMeta:"APK for Android, about 1 GB",
   st1:"Download the APK to your Android phone. It is about 1 GB, so use Wi‑Fi.",
-  st2:"Open the file and allow the install when Android asks.",
+  st2:"Open the file and allow the install when Android asks. It asks because the game is not on Google Play yet.",
   st3:"Play 10 to 15 minutes, then say what you think.",
   nH:"Good to know",
   n1:"Android only for now, and the game itself is in English.",
@@ -433,7 +433,7 @@ var T={
   dl:"תורידו את ה‑APK",dlWait:"Build 18 בדרך",
   dlNote:"הקישור יופיע כאן ברגע שהבילד יעלה.",dlMeta:"APK לאנדרואיד, בערך \u20661 GB\u2069",
   st1:"מורידים את ה‑APK לטלפון אנדרואיד. הקובץ שוקל בערך \u20661 GB\u2069, אז עדיף ב‑Wi‑Fi.",
-  st2:"פותחים את הקובץ ומאשרים התקנה כשאנדרואיד שואל.",
+  st2:"פותחים את הקובץ ומאשרים התקנה כשאנדרואיד שואל. הוא שואל כי המשחק עוד לא ב‑Google Play.",
   st3:"משחקים \u206610–15\u2069 דקות וכותבים מה חשבתם.",
   nH:"כדאי לדעת",
   n1:"כרגע אנדרואיד בלבד, והמשחק עצמו באנגלית.",
@@ -450,7 +450,7 @@ var root=document.documentElement, lang="en";   /* English only for now; the Heb
 root.classList.add("js");
 
 var reduce=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-var DL="https://drive.google.com/file/d/1pjtfdBqO5fgp_9mKsAcTxVi3pD1kT2CJ/view";   /* the APK link; empty until the build is up */
+var DL="https://github.com/Yakirasor12/monster-arena/releases/download/b22/MonsterArena_0.1.0_2026-12-13_0355.apk";   /* the APK link; empty until the build is up */
 function dl(){
   var a=document.getElementById("dl"); if(!a) return;
   if(DL){ a.href=DL; a.target="_blank"; a.rel="noopener"; a.removeAttribute("aria-disabled"); a.textContent=T[lang].dl; }
