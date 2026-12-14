@@ -1,518 +1,3578 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070a10">
+
 <title>Monster Arena</title>
-<meta name="claude:search" content="Monster Arena is the beta page of a mobile auto-battler with collectible heroes. See the heroes Kael and Ysolde, real screens from the Android build, a roster of thirty hero portraits, the six elemental realms, and the Android beta download with install steps. Dark fantasy look in basalt, bone and gold. Hebrew and English.">
-<meta name="claude:viewport-fit-sides" content="cover">
+
+<meta name="description" content="Monster Arena: an early Android build of a hero auto-battler. Build a team of four from 58 heroes and fight through 10 worlds. Direct APK download, about 1 GB.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Monster Arena">
+<meta property="og:title" content="Monster Arena: Android auto-battler beta">
+<meta property="og:description" content="Build a team of four from 58 heroes and fight through 10 worlds. Early Android build, direct APK download, about 1 GB.">
+<meta property="og:url" content="https://yakirasor12.github.io/monster-arena/">
+<meta property="og:image" content="https://yakirasor12.github.io/monster-arena/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;700&display=swap">
+
 <style>
+/* ==========================================================
+   MONSTER ARENA
+   Mobile-first, bilingual, static landing page.
+   ========================================================== */
+
 :root{
   color-scheme:dark;
-  --night:#05070c; --basalt:#0d1119; --slab:#141a25; --line:rgba(243,231,207,.14);
-  --bone:#f3e7cf; --bone-dim:#b7ab95; --gold:#e9b24c; --gold-hi:#ffdf94; --gold-deep:#a8721f; --ink:#1a1206;
-  --fire:#ff6a1f; --water:#35d8d2; --nature:#6fe07a; --earth:#f0a63c; --ghost:#a8ecf2; --mystic:#b074ff;
+
+  --night:#070a10;
+  --basalt:#0d121c;
+  --slab:#141c29;
+  --line:rgba(237,226,204,.15);
+
+  --bone:#f8eed9;
+  --bone-dim:#c3b9a6;
+
+  --gold:#efb953;
+  --gold-hi:#ffdb8c;
+  --gold-deep:#a8721f;
+  --ink:#211505;
+
+  --fire:#ff8344;
+  --water:#55dfda;
+  --nature:#83e68c;
+  --earth:#f4b34e;
+  --ghost:#afeaf1;
+  --mystic:#c18eff;
+
   --display:"Frank Ruhl Libre","Times New Roman",serif;
   --body:"Heebo","Segoe UI",system-ui,sans-serif;
-  --gl:max(16px,env(safe-area-inset-left,0px)); --gr:max(16px,env(safe-area-inset-right,0px));
-  --wrap:1180px;
+
+  --gl:max(18px,env(safe-area-inset-left,0px));
+  --gr:max(18px,env(safe-area-inset-right,0px));
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+
+  --wrap:1140px;
+  --bar-height:calc(58px + var(--safe-top));
 }
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;background:var(--night);-webkit-text-size-adjust:100%}
-body{background:var(--night);color:var(--bone);font:400 16px/1.55 var(--body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
-h1,h2,h3,p,ul,ol,figure{margin:0;padding:0} ul,ol{list-style:none} img{display:block}
-a{color:inherit} button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px;border-radius:4px}
-[lang=en],.en{font-family:var(--body)}
-.wrap{max-width:var(--wrap);margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
 
-/* ---------- top bar ---------- */
-.bar{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:calc(10px + env(safe-area-inset-top,0px)) var(--gr) 10px var(--gl);transition:background-color .25s,box-shadow .25s}
-.bar.solid{background:rgba(5,7,12,.9);box-shadow:0 1px 0 var(--line)}
-.mark{font:900 21px/1 var(--display);letter-spacing:.01em;text-decoration:none;color:var(--bone);white-space:nowrap;text-shadow:0 1px 12px rgba(0,0,0,.7)}
-.mark b{color:var(--gold);font-weight:900}
-.mark{direction:ltr}
-.bar .mark{display:inline-flex;align-items:center;gap:.28em;min-height:44px}
-.bar-end{display:flex;gap:8px;align-items:center}
-.lang,.mini{min-height:44px;min-width:44px;justify-content:center;padding:0 14px;border-radius:999px;font:500 14px/1 var(--body);display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
-.lang{background:rgba(5,7,12,.45);border:1px solid rgba(243,231,207,.28);color:var(--bone)}
-.mini{background:rgba(5,7,12,.45);border:1px solid var(--gold);color:var(--gold-hi);font-weight:700}
-
-/* ---------- the gold button (the game's own plate shape) ---------- */
-.gold{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 38px;
-  font:700 19px/1.1 var(--body);color:var(--ink);text-decoration:none;text-align:center;cursor:pointer;
-  background:linear-gradient(180deg,#ffe7a6 0%,#f0bd58 38%,#c98a2a 100%);
-  clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,18px 100%,0 50%);
-  filter:drop-shadow(0 8px 22px rgba(233,178,76,.28));transition:transform .15s,filter .15s}
-.gold::after{content:"";position:absolute;inset:3px;clip-path:inherit;border-top:1px solid rgba(255,255,255,.65);pointer-events:none}
-.gold:hover{transform:translateY(-2px);filter:drop-shadow(0 12px 26px rgba(233,178,76,.42))}
-.gold:active{transform:translateY(1px)}
-/* waiting state: a status plate (dark, gold outline), not a dead button */
-.gold[aria-disabled=true]{isolation:isolate;background:linear-gradient(180deg,var(--gold-hi),var(--gold) 45%,var(--gold-deep));color:var(--gold-hi);cursor:default;filter:none;transform:none}
-.gold[aria-disabled=true]::before{content:"";position:absolute;z-index:-1;inset:1.5px;background:linear-gradient(180deg,#1a2130,#10141d);
-  clip-path:polygon(17.4px 0,calc(100% - 17.4px) 0,100% 50%,calc(100% - 17.4px) 100%,17.4px 100%,0 50%)}
-.gold[aria-disabled=true]::after{display:none}
-
-/* ---------- first screen: key art ---------- */
-.key{position:relative;height:100vh;height:100svh;min-height:640px;display:flex;flex-direction:column;overflow:hidden;isolation:isolate;background:var(--night)}
-.stage{position:absolute;inset:0;z-index:-1;direction:ltr;--seam:60%}
-.sky{position:absolute;left:0;right:0;top:-10%;height:112%;background-size:cover;background-position:50% 0;background-repeat:no-repeat}
-.sky.fire{background-image:url(assets/bg_fire.jpg)}
-.sky.water{background-image:url(assets/bg_water.jpg);
-  -webkit-mask-image:linear-gradient(97deg,transparent calc(var(--seam) - 17%),#000 calc(var(--seam) + 17%));mask-image:linear-gradient(97deg,transparent calc(var(--seam) - 17%),#000 calc(var(--seam) + 17%))}
-.stage::after{content:"";position:absolute;inset:0;background:
-  linear-gradient(180deg,rgba(5,7,12,.72) 0,rgba(5,7,12,0) 15%),
-  linear-gradient(180deg,rgba(5,7,12,0) 50%,rgba(5,7,12,.62) 63%,rgba(5,7,12,.93) 78%,var(--night) 100%)}
-.art{flex:1 1 0;min-height:0;position:relative;display:flex;justify-content:center;align-items:flex-end;padding-top:calc(58px + env(safe-area-inset-top,0px));direction:ltr;pointer-events:none}
-/* Kael stands in front on the left, Ysolde a step behind on the right; both weapons on the outside */
-.duo{position:relative;height:calc(100% - 28px);max-height:min(54svh,470px,calc((100vw - 12px)/.814));aspect-ratio:700/860;margin-bottom:28px}
-.duo::before,.duo::after{content:"";position:absolute;pointer-events:none}
-.duo::before{left:4%;width:60%;bottom:-3.2%;height:9.5%;background:radial-gradient(closest-side,rgba(0,0,0,.86),rgba(0,0,0,.5) 55%,rgba(0,0,0,0))}
-.duo::after{left:54%;width:36%;bottom:8.6%;height:5.4%;background:radial-gradient(closest-side,rgba(0,0,0,.8),rgba(0,0,0,.42) 55%,rgba(0,0,0,0))}
-.duo img{position:absolute;width:auto;max-width:none;user-select:none;-webkit-user-drag:none}
-.duo .hy{left:51.3%;bottom:11%;height:75%;filter:drop-shadow(0 0 20px rgba(53,216,210,.2))}
-.duo .hk{left:0;bottom:0;height:100%;z-index:1;filter:drop-shadow(0 0 26px rgba(255,106,31,.22))}
-.names{position:absolute;z-index:2;top:100%;left:50%;transform:translateX(-50%);width:max(100%,min(328px,calc(100vw - 32px)));margin-top:7px;display:flex;justify-content:space-between;gap:10px;
-  font-family:var(--display);line-height:1;white-space:nowrap;text-shadow:0 1px 8px #000,0 0 2px #000}
-.names span{display:inline-flex;align-items:baseline;gap:6px}
-.names b{font-weight:900;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
-.names i{font-style:normal;font-weight:500;font-size:12.5px;color:#ddd2bc}
-.names u{text-decoration:none;color:var(--gold-deep)}
-.embers{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.embers i{position:absolute;bottom:34%;width:3px;height:3px;border-radius:50%;background:#ffb05a;box-shadow:0 0 8px 2px rgba(255,120,40,.7);opacity:0;animation:rise 7s linear infinite}
-.embers i:nth-child(1){left:42%;animation-delay:0s}.embers i:nth-child(2){left:29%;animation-delay:1.3s;animation-duration:9s}
-.embers i:nth-child(3){left:16%;animation-delay:2.6s}.embers i:nth-child(4){left:36%;animation-delay:3.9s;animation-duration:8s}
-.embers i:nth-child(5){left:8%;animation-delay:5.1s}.embers i:nth-child(6){left:23%;animation-delay:.7s;animation-duration:10s}
-.embers i:nth-child(7){left:78%;animation-delay:2s;background:#9ff3ee;box-shadow:0 0 8px 2px rgba(53,216,210,.6);animation-duration:11s}
-.embers i:nth-child(8){left:91%;animation-delay:6s;background:#9ff3ee;box-shadow:0 0 8px 2px rgba(53,216,210,.6);animation-duration:9s}
-@keyframes rise{0%{transform:translate3d(0,0,0);opacity:0}12%{opacity:.9}80%{opacity:.5}100%{transform:translate3d(26px,-46vh,0);opacity:0}}
-@keyframes inY{from{opacity:0;transform:translate3d(-26px,8px,0)}to{opacity:1;transform:none}}
-@keyframes inK{from{opacity:0;transform:translate3d(26px,8px,0)}to{opacity:1;transform:none}}
-@keyframes up{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
-.duo .hk{animation:inY .8s .05s cubic-bezier(.2,.7,.2,1) both}
-.duo .hy{animation:inK .8s .15s cubic-bezier(.2,.7,.2,1) both}
-.names{animation:fade .6s .5s ease both}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-.pitch>*{animation:up .6s cubic-bezier(.2,.7,.2,1) both}
-.pitch>*:nth-child(2){animation-delay:.08s}.pitch>*:nth-child(3){animation-delay:.16s}.pitch>*:nth-child(4){animation-delay:.24s}.pitch>*:nth-child(5){animation-delay:.32s}
-
-.pitch{position:relative;padding:0 var(--gr) calc(18px + env(safe-area-inset-bottom,0px)) var(--gl);text-align:center;padding-top:12px}
-.tag{display:inline-flex;align-items:center;gap:8px;font:700 12.5px/1 var(--body);letter-spacing:.08em;color:var(--gold-hi);text-transform:uppercase}
-.tag::before,.tag::after{content:"";width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
-h1{font:900 clamp(34px,10.2vw,46px)/1.12 var(--display);margin-top:8px;text-wrap:balance;text-shadow:0 2px 24px rgba(0,0,0,.85)}
-.lead{margin:8px auto 0;max-width:30em;font-size:16px;line-height:1.45;color:#ddd2bc;text-wrap:pretty}
-.pitch .gold{margin-top:16px;width:100%;max-width:340px;padding:0 26px;font-size:clamp(16px,4.5vw,19px);white-space:nowrap}
-.stats{display:flex;justify-content:center;gap:0;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
-.stats li{flex:1 1 0;display:flex;align-items:baseline;justify-content:center;gap:6px;position:relative;font-size:14px;color:var(--bone-dim)}
-.stats li+li::before{content:"";position:absolute;inset-inline-start:-3px;top:50%;width:6px;height:6px;margin-top:-3px;background:var(--gold-deep);transform:rotate(45deg)}
-.stats b{font:900 27px/1 var(--display);color:var(--gold-hi)}
-
-/* ---------- shared section pieces ---------- */
-section.band{position:relative;padding:72px 0 8px}
-.head{padding-left:var(--gl);padding-right:var(--gr);max-width:var(--wrap);margin:0 auto 22px}
-.over{display:flex;align-items:center;gap:10px;font:700 12.5px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
-.over::after{content:"";flex:1;height:1px;background:linear-gradient(to left,transparent,var(--gold-deep))}
-[dir=ltr] .over::after{background:linear-gradient(to right,var(--gold-deep),transparent)}
-[dir=rtl] .over::after{background:linear-gradient(to left,var(--gold-deep),transparent)}
-h2{font:900 clamp(30px,8.4vw,48px)/1.14 var(--display);margin-top:12px;text-wrap:balance}
-.head p{margin-top:8px;color:var(--bone-dim);max-width:34em}
-.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;
-  padding:6px var(--gr) 18px var(--gl);scroll-padding-inline:var(--gl)}
-.rail::-webkit-scrollbar{display:none}
-.rail>li{scroll-snap-align:start;flex:0 0 auto}
-.nav{display:none}
-.arrow{width:44px;height:44px;border-radius:50%;border:1px solid rgba(243,231,207,.3);background:transparent;cursor:pointer;position:relative}
-.arrow::before{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;border-top:2px solid var(--bone);border-right:2px solid var(--bone);transform:translate(-70%,-50%) rotate(45deg)}
-.arrow[data-go="-1"]::before{transform:translate(-30%,-50%) rotate(-135deg)}
-[dir=rtl] .arrow::before{transform:translate(-30%,-50%) rotate(-135deg)}
-[dir=rtl] .arrow[data-go="-1"]::before{transform:translate(-70%,-50%) rotate(45deg)}
-.js .rv{opacity:0;transform:translate3d(0,22px,0);transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1)}
-.js .rv.in{opacity:1;transform:none}
-
-/* ---------- the game, in four real screens ---------- */
-.beats>li{width:min(52vw,240px)}
-.screen{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:9/20;
-  box-shadow:0 0 0 1px rgba(233,178,76,.45),0 0 0 5px rgba(5,7,12,.9),0 0 0 6px rgba(243,231,207,.12),0 24px 40px -18px #000,0 0 46px -12px var(--c,rgba(233,178,76,.5))}
-.screen img{width:100%;height:100%;object-fit:cover}
-.beats .num{display:flex;align-items:center;gap:10px;margin-top:20px;font:900 15px/1 var(--display);color:var(--gold-hi)}
-.beats .num::before{content:"";width:9px;height:9px;background:var(--c,var(--gold));transform:rotate(45deg);box-shadow:0 0 10px var(--c,var(--gold))}
-.beats h3{font:900 22px/1.12 var(--display);margin-top:8px}
-.beats p{margin-top:6px;color:var(--bone-dim);font-size:15px;line-height:1.45}
-
-/* ---------- heroes ---------- */
-#heroes{background:linear-gradient(180deg,rgba(13,17,25,0),var(--basalt) 14%,var(--basalt) 86%,rgba(13,17,25,0))}
-.elements{display:flex;flex-wrap:wrap;gap:8px;padding:0 var(--gr) 0 var(--gl);max-width:var(--wrap);margin:0 auto 14px}
-.elements li{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 12px 0 12px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:999px;font:500 14px/1 var(--body);color:var(--bone);background:color-mix(in srgb,var(--c) 9%,transparent)}
-.elements li::before{content:"";width:8px;height:8px;background:var(--c);transform:rotate(45deg);box-shadow:0 0 10px var(--c)}
-.roster{display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:106px;gap:12px 10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;
-  padding:6px var(--gr) 18px var(--gl);scroll-padding-inline:var(--gl)}
-.roster::-webkit-scrollbar{display:none}
-.roster li{scroll-snap-align:start;position:relative;border-radius:10px;overflow:hidden;background:#15171c;box-shadow:0 0 0 1px rgba(243,231,207,.13);transition:transform .2s,box-shadow .2s}
-.roster li:nth-child(4n+3){transform:translateY(8px)}
-.roster i{display:block;aspect-ratio:240/331;background:url(assets/heroes.jpg) 0 0/1000% 300% no-repeat;background-position:calc(var(--x)*11.1111%) calc(var(--y)*50%)}
-.roster span{position:absolute;left:0;right:0;bottom:0;padding:18px 4px 7px;text-align:center;font:700 13px/1 var(--display);letter-spacing:.09em;text-transform:uppercase;color:var(--bone);background:linear-gradient(180deg,transparent,rgba(5,7,12,.9) 62%)}
-@media (hover:hover){.roster li:hover{transform:translateY(-4px);box-shadow:0 0 0 1px var(--gold),0 14px 24px -12px #000}}
-.more{padding:4px var(--gr) 0 var(--gl);max-width:var(--wrap);margin:0 auto;color:var(--bone-dim);font-size:14.5px}
-
-/* ---------- worlds ---------- */
-.realms>li{position:relative;width:min(76vw,330px);aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#0b0e14 var(--img) 50% 22%/cover no-repeat;
-  box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent),0 22px 36px -20px #000}
-.realms>li::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,12,.05) 45%,rgba(5,7,12,.88) 100%)}
-.realms .cap{position:absolute;z-index:1;inset-inline:18px;bottom:16px;display:grid;gap:6px;justify-items:start}
-.realms b{font:900 23px/1.05 var(--display);letter-spacing:.01em}
-.realms em{display:inline-flex;align-items:center;gap:8px;font:500 14px/1 var(--body);font-style:normal;color:var(--c)}
-.realms em::before{content:"";width:8px;height:8px;background:var(--c);transform:rotate(45deg);box-shadow:0 0 10px var(--c)}
-.floors-h{padding:26px var(--gr) 0 var(--gl);max-width:var(--wrap);margin:0 auto;font:700 18px/1.3 var(--display);color:var(--bone)}
-.floors{gap:8px}
-.floors>li{position:relative;width:112px;border-radius:9px;overflow:hidden;box-shadow:0 0 0 1px rgba(243,231,207,.14)}
-.floors i{display:block;aspect-ratio:300/390;background:url(assets/floors.jpg) 0 0/700% 100% no-repeat;background-position:calc(var(--x)*16.6667%) 0}
-.floors span{position:absolute;inset-inline-start:6px;top:6px;padding:4px 8px;border-radius:999px;background:rgba(5,7,12,.78);font:700 12px/1 var(--body);color:var(--gold-hi)}
-
-/* ---------- download ---------- */
-#get{padding-top:84px;padding-bottom:28px;scroll-margin-top:0}
-#get::before{content:"";position:absolute;inset:0 0 auto 0;height:560px;z-index:-1;background:url(assets/bg_mystic.jpg) 50% 12%/cover no-repeat;opacity:.5;
-  -webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 45%,transparent);mask-image:linear-gradient(180deg,transparent,#000 22%,#000 45%,transparent)}
-.panel{position:relative;margin:0 var(--gr) 0 var(--gl);padding:26px 20px 24px;border-radius:18px;background:linear-gradient(180deg,rgba(20,26,37,.94),rgba(10,13,20,.97));
-  box-shadow:0 0 0 1px rgba(233,178,76,.4),0 30px 60px -30px #000}
-.panel::before,.panel::after{content:"";position:absolute;top:-5px;width:9px;height:9px;background:var(--gold);transform:rotate(45deg)}
-.panel::before{left:26px}.panel::after{right:26px}
-.panel h2{margin-top:0;font-size:clamp(29px,8vw,44px)}
-.panel p[data-t=gP]{margin-top:12px;color:#d6cbb6}
-.file{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
-.file li{padding:6px 11px;border-radius:6px;background:rgba(243,231,207,.07);border:1px solid var(--line);font:500 13.5px/1.1 var(--body);color:var(--bone)}
-.getrow{margin-top:18px;display:flex;flex-direction:column;gap:10px;align-items:stretch}
-.getrow .gold{min-height:62px;font-size:20px}
-.quiet{color:var(--bone-dim);font-size:14.5px;text-align:center}
-.steps{counter-reset:s;margin-top:14px;display:grid;gap:14px}
-.steps li{counter-increment:s;display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start;color:var(--bone)}
-.steps li::before{content:counter(s);width:34px;height:34px;display:grid;place-items:center;font:900 17px/1 var(--display);color:var(--ink);background:linear-gradient(180deg,#ffe7a6,#c98a2a);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
-.panel h3{margin-top:24px;font:900 19px/1.2 var(--display);color:var(--gold-hi)}
-.panel h3.how{padding-top:22px;border-top:1px solid var(--line)}
-.notes{margin-top:10px;display:grid;gap:8px}
-.notes li{position:relative;padding-inline-start:18px;color:#cfc4ae;font-size:15px}
-.notes li::before{content:"";position:absolute;inset-inline-start:2px;top:.62em;width:6px;height:6px;background:var(--gold-deep);transform:rotate(45deg)}
-footer{padding:26px var(--gr) calc(30px + env(safe-area-inset-bottom,0px)) var(--gl);text-align:center;color:#8f8676;font-size:13.5px}
-footer .mark{display:flex;align-items:center;justify-content:center;gap:.28em;min-height:44px;width:max-content;margin:0 auto 4px;font-size:18px}
-
-/* ---------- wide screens ---------- */
-@media (min-width:900px){
-  :root{--gl:max(40px,env(safe-area-inset-left,0px));--gr:max(40px,env(safe-area-inset-right,0px))}
-  .mark{font-size:24px}
-  .key{min-height:620px;max-height:980px;flex-direction:row;align-items:stretch}
-  [dir=rtl] .stage{--seam:36%} [dir=ltr] .stage{--seam:64%}
-  .sky{top:0;height:100%;background-position:50% 40%}
-  .sky.fire{right:auto;width:calc(var(--seam) + 16%)}
-  .sky.water{left:auto;width:calc(100% - var(--seam) + 16%);-webkit-mask-image:linear-gradient(94deg,transparent 4%,#000 40%);mask-image:linear-gradient(94deg,transparent 4%,#000 40%)}
-  .stage::after{background:
-    linear-gradient(180deg,rgba(5,7,12,.7) 0,rgba(5,7,12,0) 16%),
-    linear-gradient(180deg,rgba(5,7,12,0) 72%,var(--night) 100%),
-    radial-gradient(60% 46% at var(--moon-x) 0,rgba(5,7,12,.96) 0,rgba(5,7,12,.9) 55%,rgba(5,7,12,0) 100%),
-    linear-gradient(var(--scrim-dir),rgba(5,7,12,.86) 0,rgba(5,7,12,.6) 26%,rgba(5,7,12,0) 52%)}
-  [dir=rtl] .stage::after{--scrim-dir:to left;--moon-x:76%} [dir=ltr] .stage::after{--scrim-dir:to right;--moon-x:24%}
-  .art{position:absolute;inset:0;padding:84px 0 max(48px,6.5vh);justify-content:flex-start}
-  .duo{height:100%;max-height:none;margin:0;left:var(--seam);transform:translateX(-50%)}
-  .names{margin-top:10px;width:86%}.names b{font-size:15px}.names i{font-size:14px}
-  [dir=rtl] .art{--seam:36%} [dir=ltr] .art{--seam:64%}
-  .embers i{bottom:14%}
-  .pitch{align-self:center;width:min(37%,470px);margin-inline-start:max(40px,calc((100% - var(--wrap))/2 + 40px));padding:40px 0 0;text-align:start}
-  h1{font-size:clamp(44px,4.5vw,62px)}
-  .lead{margin-inline:0;font-size:18px;max-width:26em}
-  .pitch .gold{width:auto;max-width:none;min-width:280px;margin-top:26px;padding:0 38px;font-size:19px}
-  .stats{justify-content:flex-start;gap:34px;margin-top:30px;padding-top:18px;max-width:430px}
-  .stats li{flex:0 0 auto;font-size:15px}.stats li+li::before{inset-inline-start:-20px}.stats b{font-size:34px}
-  section.band{padding-top:110px}
-  .head{display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:end;margin-bottom:30px}
-  .head .over,.head h2,.head p{grid-column:1}
-  .nav{display:flex;gap:10px;grid-column:2;grid-row:1/4;align-self:end}
-  .rail,.roster,.elements,.more,.floors-h{max-width:var(--wrap);margin-left:auto;margin-right:auto}
-  .beats{overflow:visible;display:grid;grid-template-columns:repeat(4,1fr);gap:34px;max-width:1040px}
-  .beats>li{width:auto}.beats>li:nth-child(even){margin-top:56px}
-  #game .nav{display:none}
-  .roster{grid-template-rows:none;grid-auto-flow:row;grid-template-columns:repeat(10,1fr);overflow:visible}
-  #heroes .nav,#worlds .nav{display:none}
-  .roster li:nth-child(4n+3){transform:none}
-  .roster span{font-size:12px}
-  .realms{overflow:visible;display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
-  .realms>li{width:auto;aspect-ratio:3/4.6;background-position:50% 30%}
-  .realms .cap{inset-inline:14px}.realms b{font-size:19px}
-  .floors{overflow:visible;display:grid;grid-template-columns:repeat(7,1fr);gap:12px}.floors>li{width:auto}
-  #get{padding-top:96px}
-  #get::before{height:700px;background-position:50% 30%}
-  .panel{max-width:1040px;margin:0 auto;padding:44px 48px 40px;display:grid;grid-template-columns:1.05fr .95fr;column-gap:52px}
-  .panel .pl,.panel .pr{min-width:0}
-  .getrow{align-items:flex-start}.getrow .gold{min-width:320px}.quiet{text-align:start}
-  .panel h3.how{margin-top:0;padding-top:0;border-top:0}
+*,*::before,*::after{
+  box-sizing:border-box;
 }
-@media (max-width:379px){ .names b{letter-spacing:.12em;font-size:12.5px} .names i{font-size:12px} .names span{gap:5px} }
-@media (max-height:700px) and (max-width:899px){ .lead{display:none} h1{font-size:clamp(32px,9.6vw,42px)} }
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .embers{display:none} .js .rv{opacity:1;transform:none}
+
+[hidden]:not([hidden=until-found i]){
+  display:none!important;
+}
+
+html{
+  background:var(--night);
+  scroll-behavior:smooth;
+  scroll-padding-top:calc(var(--bar-height) + 12px);
+  -webkit-text-size-adjust:100%;
+}
+
+body{
+  margin:0;
+  min-width:0;
+  background:var(--night);
+  color:var(--bone);
+  font:400 16px/1.55 var(--body);
+  -webkit-font-smoothing:antialiased;
+}
+
+main,section,header,footer,div,figure,li{
+  min-width:0;
+}
+
+h1,h2,h3,p,ul,ol,figure{
+  margin:0;
+  padding:0;
+}
+
+ul,ol{
+  list-style:none;
+}
+
+img{
+  display:block;
+  max-width:100%;
+  height:auto;
+}
+
+a{
+  color:inherit;
+}
+
+button{
+  font:inherit;
+  color:inherit;
+  cursor:pointer;
+}
+
+a,button,summary{
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+
+button:disabled{
+  cursor:default;
+}
+
+:focus-visible{
+  outline:3px solid var(--gold-hi);
+  outline-offset:4px;
+  border-radius:5px;
+}
+
+[lang=en],.en{
+  font-family:var(--body);
+}
+
+.wrap{
+  max-width:var(--wrap);
+  width:100%;
+  margin-inline:auto;
+  padding-left:var(--gl);
+  padding-right:var(--gr);
+}
+
+h1,h2,h3{
+  font-family:var(--display);
+  font-weight:900;
+  overflow-wrap:break-word;
+}
+
+h1,h2{
+  text-wrap:balance;
+}
+
+p{
+  text-wrap:pretty;
+}
+
+::selection{
+  background:#d6a64c;
+  color:#100e09;
+}
+
+/* ==========================================================
+   HEADER
+   ========================================================== */
+
+.bar{
+  position:fixed;
+  inset:0 0 auto;
+  z-index:30;
+  min-height:var(--bar-height);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:
+    calc(7px + var(--safe-top))
+    var(--gr)
+    7px
+    var(--gl);
+  background:linear-gradient(
+    180deg,
+    rgba(5,8,14,.96),
+    rgba(5,8,14,.76)
+  );
+  transition:background-color .2s,box-shadow .2s;
+}
+
+.bar.solid{
+  background:rgba(7,10,16,.97);
+  box-shadow:0 1px 0 var(--line);
+}
+
+.mark{
+  direction:ltr;
+  display:inline-flex;
+  align-items:center;
+  gap:.26em;
+  min-height:44px;
+  font:900 21px/1 var(--display);
+  letter-spacing:.005em;
+  text-decoration:none;
+  white-space:nowrap;
+  color:var(--bone);
+}
+
+.mark b{
+  color:var(--gold);
+  font-weight:900;
+}
+
+.bar-end{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-shrink:0;
+}
+
+.lang,.mini{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding:0 14px;
+  border-radius:9px;
+  font:500 14px/1.2 var(--body);
+  text-decoration:none;
+  background:rgba(255,255,255,.025);
+}
+
+.lang{
+  border:1px solid rgba(243,231,207,.25);
+  color:var(--bone);
+}
+
+.mini{
+  display:none;
+  color:var(--gold-hi);
+  border:1px solid rgba(239,185,83,.65);
+  font-weight:700;
+}
+
+.lang:hover,.mini:hover{
+  background:rgba(255,255,255,.075);
+}
+
+/* ==========================================================
+   PRIMARY ACTIONS
+   ========================================================== */
+
+.gold{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  min-width:0;
+  min-height:57px;
+  padding:13px 14px;
+  border:1px solid #ffdc8c;
+  border-radius:12px;
+
+  background:linear-gradient(
+    180deg,
+    #ffda88 0%,
+    #f3bd58 60%,
+    #e7aa40 100%
+  );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.35),
+    0 3px 0 #9c681f,
+    0 9px 24px rgba(0,0,0,.28);
+
+  color:var(--ink);
+  font:700 clamp(15px,4.35vw,18px)/1.25 var(--body);
+  text-decoration:none;
+  text-align:center;
+  overflow-wrap:break-word;
+  cursor:pointer;
+  transition:transform .15s,filter .15s;
+}
+
+.gold:active{
+  transform:translateY(2px);
+}
+
+@media (hover:hover){
+  .gold:hover{
+    filter:brightness(1.06);
+    transform:translateY(-2px);
+  }
+}
+
+.gold[aria-disabled=true]{
+  cursor:default;
+  background:#151d29;
+  border-color:rgba(239,185,83,.55);
+  color:var(--gold-hi);
+  box-shadow:none;
+  filter:none;
+  transform:none;
+}
+
+/* ==========================================================
+   FIRST SCREEN
+   Actual battle in the center; character art as framing.
+   No fixed viewport height and no delayed content rendering.
+   ========================================================== */
+
+.key{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:var(--night);
+  padding-top:calc(var(--bar-height) + 20px);
+  padding-bottom:24px;
+}
+
+.stage{
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  direction:ltr;
+  overflow:hidden;
+}
+
+.sky{
+  position:absolute;
+  inset:0;
+  background-position:50% 28%;
+  background-size:cover;
+  background-repeat:no-repeat;
+  opacity:.72;
+}
+
+.sky.fire{
+  background-image:url(assets/bg_fire.jpg);
+}
+
+.sky.water{
+  background-image:url(assets/bg_water.jpg);
+  -webkit-mask-image:linear-gradient(
+    100deg,
+    transparent 22%,
+    #000 73%
+  );
+  mask-image:linear-gradient(
+    100deg,
+    transparent 22%,
+    #000 73%
+  );
+}
+
+.stage::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(5,8,14,.78) 0%,
+      rgba(5,8,14,.49) 25%,
+      rgba(5,8,14,.18) 46%,
+      rgba(5,8,14,.74) 72%,
+      var(--night) 100%
+    ),
+    radial-gradient(
+      ellipse at 50% 43%,
+      transparent 0%,
+      rgba(5,8,14,.24) 72%
+    );
+}
+
+.hero-layout{
+  max-width:var(--wrap);
+  margin-inline:auto;
+  padding-left:var(--gl);
+  padding-right:var(--gr);
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-areas:
+    "intro"
+    "art"
+    "decision";
+}
+
+.intro{
+  grid-area:intro;
+  position:relative;
+  text-align:center;
+  z-index:2;
+}
+
+.tag{
+  color:var(--gold-hi);
+  font:700 12px/1.35 var(--body);
+  letter-spacing:.095em;
+  text-transform:uppercase;
+}
+
+[dir=rtl] .tag,
+[dir=rtl] .over{
+  letter-spacing:0;
+}
+
+h1{
+  margin-top:9px;
+  font-size:clamp(32px,9.2vw,45px);
+  line-height:1.08;
+  white-space:pre-line;
+  text-shadow:0 2px 16px rgba(0,0,0,.5);
+}
+
+.lead{
+  max-width:30em;
+  margin:11px auto 0;
+  font-size:16px;
+  line-height:1.45;
+  color:#e5dccb;
+}
+
+[dir=rtl] .lead{
+  line-height:1.55;
+}
+
+/* ---------- portrait gameplay composition ---------- */
+
+.art{
+  grid-area:art;
+  position:relative;
+  direction:ltr;
+  display:grid;
+  place-items:center;
+  padding:16px 0 13px;
+}
+
+.duo{
+  position:relative;
+  width:100%;
+  max-width:420px;
+  height:clamp(245px,38svh,360px);
+  height:clamp(245px,38svh,360px);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  isolation:isolate;
+}
+
+.duo::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:8% 0 0;
+  background:
+    radial-gradient(
+      ellipse at 20% 60%,
+      rgba(255,111,26,.21),
+      transparent 52%
+    ),
+    radial-gradient(
+      ellipse at 80% 50%,
+      rgba(52,183,224,.21),
+      transparent 52%
+    );
+}
+
+.duo::after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:auto 0 0;
+  height:12%;
+  background:radial-gradient(
+    ellipse,
+    rgba(0,0,0,.68),
+    transparent 72%
+  );
+  pointer-events:none;
+}
+
+.duo>.hk,.duo>.hy{
+  position:absolute;
+  width:auto;
+  max-width:none;
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-drag:none;
+  object-fit:contain;
+  z-index:1;
+}
+
+.duo>.hk{
+  height:min(86%,65vw);
+  right:62%;
+  bottom:5%;
+  filter:drop-shadow(0 8px 14px rgba(0,0,0,.5));
+}
+
+.duo>.hy{
+  height:min(79%,60vw);
+  left:62%;
+  bottom:8%;
+  filter:drop-shadow(0 8px 14px rgba(0,0,0,.5));
+}
+
+.preview{
+  position:relative;
+  z-index:3;
+  display:block;
+  height:100%;
+  max-width:54%;
+  aspect-ratio:600/1333;
+  overflow:hidden;
+  border-radius:14px;
+  background:#080b10;
+  border:1px solid rgba(255,216,144,.63);
+  box-shadow:
+    0 0 0 4px rgba(7,10,16,.83),
+    0 0 0 5px rgba(255,255,255,.13),
+    0 12px 24px rgba(0,0,0,.65);
+}
+
+.preview>img,
+.preview video{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:contain;
+  background:#080b10;
+}
+
+.preview:focus-visible{
+  outline-offset:7px;
+}
+
+/* When a real video is added and unhidden, replace the poster. */
+
+.gameplay-slot:not([hidden]) + .battle-poster{
+  display:none;
+}
+
+.names{
+  display:none;
+}
+
+/* ---------- decision area ---------- */
+
+.pitch{
+  grid-area:decision;
+  position:relative;
+  text-align:center;
+  z-index:3;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  width:100%;
+  max-width:390px;
+  margin:5px auto 16px;
+  padding:11px 0;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+
+.stats li{
+  display:flex;
+  align-items:baseline;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:2px 5px;
+  font-size:14px;
+  line-height:1.3;
+  color:var(--bone-dim);
+}
+
+.stats li+li{
+  border-inline-start:1px solid var(--line);
+}
+
+.stats b{
+  font:900 25px/1 var(--display);
+  color:var(--gold-hi);
+}
+
+.pitch .gold{
+  max-width:390px;
+}
+
+.fine{
+  margin:14px auto 0;
+  max-width:30em;
+  color:var(--bone-dim);
+  font-size:14px;
+  line-height:1.5;
+  text-wrap:balance;
+}
+
+#c0n{
+  display:block;
+}
+
+#c0s{
+  display:block;
+}
+
+.fine a{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:40px;
+  color:var(--gold-hi);
+  font-weight:500;
+  text-underline-offset:3px;
+}
+
+.build-line{
+  margin-top:0;
+  color:#b4ac9c;
+  font-size:13px;
+  line-height:1.5;
+}
+
+.key:has([data-cta="cta0"][role="button"]) .build-line{
+  display:none;
+}
+
+.key:has([data-cta="cta0"][role="button"]) .fine{
+  color:var(--bone);
+  font-size:15px;
+}
+
+/* ==========================================================
+   MOBILE STICKY ACTION
+   ========================================================== */
+
+.stick{
+  position:fixed;
+  z-index:25;
+  inset:auto 0 0;
+  display:flex;
+  justify-content:center;
+
+  padding:
+    12px
+    var(--gr)
+    calc(13px + var(--safe-bottom))
+    var(--gl);
+
+  border-top:1px solid rgba(243,231,207,.12);
+  background:rgba(7,10,16,.97);
+  box-shadow:0 -10px 24px rgba(0,0,0,.3);
+
+  visibility:hidden;
+  pointer-events:none;
+  transform:translateY(105%);
+  transition:
+    transform .2s ease,
+    visibility 0s linear .2s;
+}
+
+.stick.on{
+  visibility:visible;
+  pointer-events:auto;
+  transform:translateY(0);
+  transition-delay:0s;
+}
+
+.stick .gold{
+  max-width:440px;
+  min-height:52px;
+  padding-block:11px;
+}
+
+@media(min-width:900px){
+  .stick{
+    display:none;
+  }
+}
+
+/* ==========================================================
+   COMMON SECTIONS
+   ========================================================== */
+
+section.band{
+  position:relative;
+  padding-top:54px;
+  padding-bottom:4px;
+}
+
+.head{
+  max-width:var(--wrap);
+  margin:0 auto 21px;
+  padding-left:var(--gl);
+  padding-right:var(--gr);
+
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:end;
+  gap:0 12px;
+}
+
+.head .over,
+.head h2,
+.head p:not(.over){
+  grid-column:1/-1;
+}
+
+.over{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:var(--gold);
+  font:700 12px/1.3 var(--body);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.over::after{
+  content:"";
+  display:block;
+  width:min(92px,27vw);
+  height:1px;
+  background:linear-gradient(
+    to right,
+    var(--gold-deep),
+    transparent
+  );
+}
+
+[dir=rtl] .over::after{
+  background:linear-gradient(
+    to left,
+    var(--gold-deep),
+    transparent
+  );
+}
+
+h2{
+  margin-top:8px;
+  font-size:clamp(29px,7.7vw,43px);
+  line-height:1.1;
+}
+
+.head p:not(.over){
+  margin-top:8px;
+  max-width:39em;
+  color:var(--bone-dim);
+  font-size:16px;
+}
+
+.rail,
+.roster,
+.elements,
+.floors-h{
+  width:100%;
+  max-width:var(--wrap);
+  margin-inline:auto;
+  padding-left:var(--gl);
+  padding-right:var(--gr);
+}
+
+/* ---------- gallery navigation ---------- */
+
+.nav{
+  display:flex;
+  grid-column:1/-1;
+  align-items:center;
+  justify-content:flex-start;
+  gap:9px;
+  margin-top:15px;
+}
+
+.nav[hidden]{
+  display:none!important;
+}
+
+.arrow{
+  flex:0 0 44px;
+  width:44px;
+  height:44px;
+  padding:0;
+  border-radius:10px;
+  border:1px solid rgba(243,231,207,.26);
+  background:rgba(255,255,255,.025);
+  position:relative;
+}
+
+.arrow::before{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:9px;
+  height:9px;
+  border-top:2px solid var(--bone);
+  border-right:2px solid var(--bone);
+  transform:translate(-70%,-50%) rotate(45deg);
+}
+
+.arrow[data-go="-1"]::before{
+  transform:translate(-30%,-50%) rotate(-135deg);
+}
+
+[dir=rtl] .arrow::before{
+  transform:translate(-30%,-50%) rotate(-135deg);
+}
+
+[dir=rtl] .arrow[data-go="-1"]::before{
+  transform:translate(-70%,-50%) rotate(45deg);
+}
+
+.arrow:disabled{
+  opacity:.35;
+}
+
+.arrow:not(:disabled):hover{
+  background:rgba(239,185,83,.12);
+  border-color:var(--gold);
+}
+
+.page-indicator{
+  direction:ltr;
+  min-width:48px;
+  text-align:center;
+  color:var(--bone-dim);
+  font-size:14px;
+  font-variant-numeric:tabular-nums;
+}
+
+.rail,.roster{
+  touch-action:pan-y pinch-zoom;
+}
+
+.rail:focus-visible,
+.roster:focus-visible{
+  outline-offset:-3px;
+}
+
+/* ==========================================================
+   GAMEPLAY SCREENSHOTS
+   Native full-resolution image links.
+   ========================================================== */
+
+#game{
+  padding-top:42px;
+}
+
+.beats{
+  --per-page:1;
+  display:grid;
+  grid-template-columns:repeat(var(--per-page),minmax(0,1fr));
+  gap:24px;
+}
+
+.beats>li{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-content:start;
+  justify-items:center;
+}
+
+.screen{
+  width:min(100%,245px);
+  position:relative;
+  border-radius:16px;
+  overflow:hidden;
+  background:#080b10;
+  aspect-ratio:9/20;
+  border:1px solid rgba(243,231,207,.25);
+
+  box-shadow:
+    0 0 0 4px rgba(5,7,12,.95),
+    0 0 0 5px rgba(243,231,207,.1),
+    0 14px 32px -12px rgba(0,0,0,.68);
+}
+
+.screen a{
+  display:block;
+  height:100%;
+}
+
+.screen img{
+  height:100%;
+  width:100%;
+  object-fit:contain;
+}
+
+.screen:focus-within{
+  outline:2px solid var(--gold-hi);
+  outline-offset:6px;
+}
+
+.beat-copy{
+  margin-top:19px;
+  width:min(100%,320px);
+  text-align:center;
+}
+
+.beats .num{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font:700 13px/1.25 var(--body);
+  color:var(--gold-hi);
+}
+
+.beats .num::before{
+  content:"";
+  display:block;
+  width:7px;
+  height:7px;
+  background:var(--c,var(--gold));
+  transform:rotate(45deg);
+}
+
+.beats h3{
+  margin-top:5px;
+  font-size:24px;
+  line-height:1.15;
+}
+
+.beats .beat-copy>p:last-child{
+  margin-top:6px;
+  color:var(--bone-dim);
+  font-size:15px;
+  line-height:1.5;
+}
+
+/* ==========================================================
+   HERO ROSTER
+   Uses the existing sprite without new image requests.
+   ========================================================== */
+
+#heroes{
+  margin-top:28px;
+  padding-bottom:42px;
+  background:linear-gradient(
+    180deg,
+    rgba(13,18,28,0),
+    rgba(13,18,28,.97) 16%,
+    rgba(13,18,28,.97) 86%,
+    rgba(13,18,28,0)
+  );
+}
+
+.elements{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px 16px;
+  margin-bottom:18px;
+}
+
+.elements li{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  min-height:22px;
+  font:500 14px/1.2 var(--body);
+  color:var(--bone-dim);
+}
+
+.elements li::before{
+  content:"";
+  display:block;
+  flex:0 0 7px;
+  width:7px;
+  height:7px;
+  background:var(--c);
+  transform:rotate(45deg);
+}
+
+.roster{
+  --columns:3;
+  --per-page:6;
+  display:grid;
+  grid-template-columns:repeat(var(--columns),minmax(0,1fr));
+  gap:11px;
+}
+
+.roster li{
+  position:relative;
+  overflow:hidden;
+  border-radius:11px;
+  background:#151820;
+  border:1px solid rgba(243,231,207,.17);
+}
+
+.roster i{
+  display:block;
+  width:100%;
+  aspect-ratio:240/331;
+  background:url(assets/heroes.jpg) 0 0/1000% 300% no-repeat;
+  background-position:
+    calc(var(--x)*11.1111%)
+    calc(var(--y)*50%);
+}
+
+.roster span{
+  position:absolute;
+  inset:auto 0 0;
+  padding:23px 2px 9px;
+  text-align:center;
+  font:700 clamp(11px,3.25vw,15px)/1.15 var(--display);
+  letter-spacing:.035em;
+  color:var(--bone);
+  background:linear-gradient(
+    180deg,
+    transparent,
+    rgba(5,7,12,.85) 55%,
+    rgba(5,7,12,.98)
+  );
+}
+
+[dir=rtl] .roster li{
+  direction:ltr;
+}
+
+/* ==========================================================
+   WORLDS
+   ========================================================== */
+
+#worlds{
+  padding-top:34px;
+}
+
+.realms{
+  --per-page:2;
+  display:grid;
+  grid-template-columns:repeat(var(--per-page),minmax(0,1fr));
+  gap:12px;
+}
+
+.realms>li{
+  position:relative;
+  aspect-ratio:3/4.3;
+  border-radius:13px;
+  overflow:hidden;
+  background:#10151c var(--img) 50% 26%/cover no-repeat;
+  border:1px solid rgba(243,231,207,.2);
+  border-color:color-mix(in srgb,var(--c) 45%,transparent);
+}
+
+.realms>li::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    180deg,
+    transparent 36%,
+    rgba(5,7,12,.32) 59%,
+    rgba(5,7,12,.93) 100%
+  );
+}
+
+.realms .cap{
+  position:absolute;
+  z-index:1;
+  inset-inline:12px;
+  bottom:14px;
+  display:grid;
+  gap:7px;
+  justify-items:start;
+}
+
+.realms b{
+  direction:ltr;
+  font:900 clamp(17px,4.8vw,22px)/1.1 var(--display);
+  overflow-wrap:break-word;
+}
+
+.realms em{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font:500 14px/1.15 var(--body);
+  color:var(--c);
+}
+
+.realms em::before{
+  content:"";
+  flex:0 0 7px;
+  width:7px;
+  height:7px;
+  transform:rotate(45deg);
+  background:var(--c);
+}
+
+/* ---------- optional arena previews ---------- */
+
+.arena-details{
+  width:100%;
+  max-width:var(--wrap);
+  margin:22px auto 0;
+  padding-left:var(--gl);
+  padding-right:var(--gr);
+}
+
+.floors-h{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  min-height:54px;
+  padding:14px 0;
+  list-style:none;
+  cursor:pointer;
+  border-block:1px solid var(--line);
+  color:var(--bone);
+  font:700 18px/1.25 var(--display);
+}
+
+.floors-h::-webkit-details-marker{
+  display:none;
+}
+
+.floors-h::after{
+  content:"+";
+  flex:0 0 28px;
+  text-align:center;
+  color:var(--gold-hi);
+  font:400 25px/1 var(--body);
+}
+
+.arena-details[open] .floors-h::after{
+  content:"−";
+}
+
+.floors{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  padding:16px 0 0;
+}
+
+.floors>li{
+  position:relative;
+  overflow:hidden;
+  border-radius:9px;
+  border:1px solid var(--line);
+}
+
+.floors i{
+  display:block;
+  aspect-ratio:300/390;
+  background:url(assets/floors.jpg) 0 0/700% 100% no-repeat;
+  background-position:calc(var(--x)*16.6667%) 0;
+}
+
+.floors span{
+  position:absolute;
+  inset-inline-start:5px;
+  top:5px;
+  padding:4px 6px;
+  border-radius:5px;
+  background:rgba(5,7,12,.82);
+  font:700 11px/1.1 var(--body);
+  color:var(--gold-hi);
+}
+
+/* ==========================================================
+   DOWNLOAD AND INSTALLATION
+   ========================================================== */
+
+#get{
+  position:relative;
+  isolation:isolate;
+  padding-top:60px;
+  padding-bottom:24px;
+  scroll-margin-top:0;
+}
+
+#get::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0 0 auto;
+  height:100%;
+  max-height:700px;
+  background:url(assets/bg_mystic.jpg) 50% 24%/cover no-repeat;
+  opacity:.18;
+  -webkit-mask-image:linear-gradient(
+    180deg,
+    transparent,
+    #000 30%,
+    #000 65%,
+    transparent
+  );
+  mask-image:linear-gradient(
+    180deg,
+    transparent,
+    #000 30%,
+    #000 65%,
+    transparent
+  );
+}
+
+.panel-wrap{
+  max-width:var(--wrap);
+  margin-inline:auto;
+  padding-left:var(--gl);
+  padding-right:var(--gr);
+}
+
+.panel{
+  padding:25px 19px;
+  border:1px solid rgba(239,185,83,.32);
+  border-radius:18px;
+  background:linear-gradient(
+    180deg,
+    rgba(22,30,44,.98),
+    rgba(12,17,27,.99)
+  );
+
+  box-shadow:0 20px 48px -20px rgba(0,0,0,.75);
+}
+
+.panel h2{
+  margin-top:0;
+  font-size:clamp(28px,7.7vw,40px);
+}
+
+.panel p[data-t=gP]{
+  margin-top:11px;
+  color:#ded5c4;
+  line-height:1.5;
+}
+
+.file{
+  display:grid;
+  gap:0;
+  margin-top:20px;
+  border-block:1px solid var(--line);
+}
+
+.file li{
+  padding-block:9px;
+  color:var(--bone-dim);
+  font-size:14px;
+  line-height:1.4;
+}
+
+.file li+li{
+  border-top:1px solid rgba(243,231,207,.08);
+}
+
+.file li[data-t=f5]{
+  color:var(--bone);
+  font-weight:500;
+}
+
+.getrow{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:12px;
+  margin-top:22px;
+}
+
+.getrow .gold{
+  min-height:58px;
+}
+
+.quiet{
+  color:var(--bone-dim);
+  font-size:14px;
+  text-align:center;
+}
+
+.alt{
+  text-align:center;
+  font-size:14px;
+}
+
+.alt button{
+  min-height:44px;
+  padding:8px 3px;
+  background:none;
+  color:var(--gold-hi);
+  border:0;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+
+.panel h3{
+  margin-top:26px;
+  color:var(--gold-hi);
+  font:900 22px/1.2 var(--display);
+}
+
+.panel h3.how{
+  padding-top:24px;
+  border-top:1px solid var(--line);
+  scroll-margin-top:calc(var(--bar-height) + 12px);
+}
+
+.steps{
+  display:grid;
+  gap:18px;
+  counter-reset:step;
+  margin-top:17px;
+}
+
+.steps li{
+  display:grid;
+  grid-template-columns:29px minmax(0,1fr);
+  gap:11px;
+  align-items:start;
+  counter-increment:step;
+  font-size:15px;
+  line-height:1.55;
+}
+
+.steps li::before{
+  content:counter(step);
+  display:grid;
+  place-items:center;
+  width:29px;
+  height:29px;
+  border:1px solid rgba(239,185,83,.55);
+  border-radius:50%;
+  background:rgba(239,185,83,.08);
+  color:var(--gold-hi);
+  font:700 15px/1 var(--body);
+}
+
+.warn{
+  margin-top:21px;
+  padding:14px;
+  border:1px solid rgba(239,185,83,.35);
+  border-radius:10px;
+  background:rgba(239,185,83,.07);
+  color:var(--bone);
+  font:500 14px/1.5 var(--body);
+}
+
+.notes{
+  margin-top:12px;
+  display:grid;
+  gap:10px;
+}
+
+.notes li{
+  position:relative;
+  padding-inline-start:15px;
+  color:#d1c7b5;
+  font-size:15px;
+  line-height:1.5;
+}
+
+.notes li::before{
+  content:"";
+  position:absolute;
+  inset-inline-start:1px;
+  top:.58em;
+  width:5px;
+  height:5px;
+  background:var(--gold);
+  transform:rotate(45deg);
+}
+
+/*
+  The existing iOS script assigns role="button" to #dl.
+  Adapt presentation without replacing the share logic.
+*/
+
+.panel:has(#dl[role="button"]) .pr,
+.panel:has(#dl[role="button"]) .file,
+.panel:has(#dl[role="button"]) [data-t=gP]{
+  display:none;
+}
+
+.panel:has(#dl[role="button"]){
+  display:block;
+  max-width:640px;
+  margin-inline:auto;
+  text-align:center;
+}
+
+.panel:has(#dl[role="button"]) .getrow{
+  max-width:390px;
+  margin-inline:auto;
+}
+
+.panel:has(#dl[role="button"]) .quiet{
+  color:var(--bone);
+  font-size:15px;
+}
+
+/* Fallback presentation on browsers without :has(). */
+
+html.ios-view .panel .pr,
+html.ios-view .panel .file,
+html.ios-view .panel [data-t=gP],
+html.ios-view .build-line{
+  display:none;
+}
+
+html.ios-view .panel{
+  display:block;
+  max-width:640px;
+  margin-inline:auto;
+  text-align:center;
+}
+
+html.ios-view .panel .getrow{
+  max-width:390px;
+  margin-inline:auto;
+}
+
+/* ==========================================================
+   FOOTER
+   ========================================================== */
+
+footer{
+  padding:
+    26px
+    var(--gr)
+    calc(42px + var(--safe-bottom))
+    var(--gl);
+  text-align:center;
+  font-size:14px;
+  color:#a99f8d;
+}
+
+footer .mark{
+  display:flex;
+  justify-content:center;
+  width:max-content;
+  max-width:100%;
+  margin:0 auto 4px;
+  font-size:19px;
+}
+
+/* ==========================================================
+   NARROW PHONES
+   ========================================================== */
+
+@media(max-width:359px){
+  :root{
+    --gl:max(14px,env(safe-area-inset-left,0px));
+    --gr:max(14px,env(safe-area-inset-right,0px));
+  }
+
+  .mark{
+    font-size:19px;
+  }
+
+  .lang{
+    padding-inline:11px;
+  }
+
+  .key{
+    padding-top:calc(var(--bar-height) + 14px);
+  }
+
+  .tag{
+    font-size:11.5px;
+  }
+
+  h1{
+    font-size:30px;
+  }
+
+  .lead{
+    font-size:15px;
+    line-height:1.4;
+  }
+
+  .duo{
+    height:238px;
+  }
+
+  .stats b{
+    font-size:22px;
+  }
+
+  .stats li{
+    font-size:13px;
+    gap:3px;
+  }
+
+  .gold{
+    font-size:15px;
+    padding-inline:9px;
+  }
+
+  .fine{
+    font-size:13px;
+  }
+
+  .roster{
+    gap:8px;
+  }
+
+  .roster span{
+    font-size:10.5px;
+    letter-spacing:0;
+  }
+
+  .realms .cap{
+    inset-inline:9px;
+    bottom:11px;
+  }
+
+  .realms b{
+    font-size:16px;
+  }
+
+  .panel{
+    padding:22px 14px;
+  }
+
+  .getrow .gold{
+    font-size:14px;
+    padding-inline:7px;
+  }
+
+  .steps li{
+    grid-template-columns:26px minmax(0,1fr);
+    gap:9px;
+  }
+
+  .steps li::before{
+    width:26px;
+    height:26px;
+  }
+}
+
+@media(max-height:700px) and (max-width:899px){
+  .key{
+    padding-top:calc(var(--bar-height) + 12px);
+  }
+
+  .duo{
+    height:clamp(210px,34svh,265px);
+  }
+
+  .art{
+    padding-block:12px;
+  }
+
+  .lead{
+    margin-top:8px;
+  }
+
+  .stats{
+    margin-bottom:13px;
+    padding-block:9px;
+  }
+}
+
+/* Fallback for older embedded browsers without small viewport units. */
+
+@supports not (height:1svh){
+  .duo{
+    height:290px;
+  }
+}
+
+/* ==========================================================
+   LARGER PHONES AND TABLETS
+   ========================================================== */
+
+@media(min-width:520px){
+  :root{
+    --gl:max(26px,env(safe-area-inset-left,0px));
+    --gr:max(26px,env(safe-area-inset-right,0px));
+  }
+
+  .key{
+    padding-top:calc(var(--bar-height) + 30px);
+  }
+
+  .mini{
+    display:inline-flex;
+  }
+
+  .intro{
+    max-width:630px;
+    margin-inline:auto;
+  }
+
+  .duo{
+    height:370px;
+    max-width:500px;
+  }
+
+  .duo>.hk{
+    height:90%;
+  }
+
+  .duo>.hy{
+    height:83%;
+  }
+
+  .beats{
+    --per-page:2;
+    gap:25px;
+  }
+
+  .roster{
+    --columns:4;
+    --per-page:8;
+    gap:14px;
+  }
+
+  .roster span{
+    font-size:14px;
+  }
+
+  .realms{
+    --per-page:3;
+    gap:15px;
+  }
+
+  .floors{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+
+  .head{
+    grid-template-columns:minmax(0,1fr) auto;
+  }
+
+  .head .over,
+  .head h2,
+  .head p:not(.over){
+    grid-column:1;
+  }
+
+  .head .nav{
+    grid-column:2;
+    grid-row:1/4;
+    align-self:end;
+    margin-top:0;
+  }
+
+  .panel{
+    padding:32px;
+  }
+
+  .file{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:22px;
+  }
+
+  .file li:nth-child(2){
+    border-top:0;
+  }
+}
+
+@media(min-width:700px){
+  .mark{
+    font-size:23px;
+  }
+
+  .lead{
+    font-size:17px;
+  }
+
+  .roster{
+    --columns:5;
+    --per-page:10;
+  }
+
+  .floors{
+    grid-template-columns:repeat(7,minmax(0,1fr));
+  }
+
+  .panel{
+    padding:36px;
+  }
+}
+
+/* ==========================================================
+   DESKTOP
+   ========================================================== */
+
+@media(min-width:900px){
+  :root{
+    --gl:max(38px,env(safe-area-inset-left,0px));
+    --gr:max(38px,env(safe-area-inset-right,0px));
+    --bar-height:calc(68px + var(--safe-top));
+  }
+
+  .bar{
+    padding-top:calc(12px + var(--safe-top));
+    padding-bottom:12px;
+  }
+
+  .mark{
+    font-size:25px;
+  }
+
+  .bar-end{
+    gap:12px;
+  }
+
+  .lang,.mini{
+    padding-inline:18px;
+    font-size:15px;
+  }
+
+  .key{
+    padding-top:calc(var(--bar-height) + 56px);
+    padding-bottom:64px;
+  }
+
+  .stage::after{
+    background:
+      linear-gradient(
+        180deg,
+        rgba(5,8,14,.68),
+        transparent 25%,
+        transparent 58%,
+        var(--night) 100%
+      ),
+      linear-gradient(
+        to right,
+        rgba(5,8,14,.94),
+        rgba(5,8,14,.78) 27%,
+        rgba(5,8,14,.37) 53%,
+        rgba(5,8,14,.18) 100%
+      );
+  }
+
+  [dir=rtl] .stage::after{
+    background:
+      linear-gradient(
+        180deg,
+        rgba(5,8,14,.68),
+        transparent 25%,
+        transparent 58%,
+        var(--night) 100%
+      ),
+      linear-gradient(
+        to left,
+        rgba(5,8,14,.94),
+        rgba(5,8,14,.78) 27%,
+        rgba(5,8,14,.37) 53%,
+        rgba(5,8,14,.18) 100%
+      );
+  }
+
+  .hero-layout{
+    grid-template-columns:minmax(0,44fr) minmax(0,56fr);
+    grid-template-areas:
+      "intro art"
+      "decision art";
+    grid-template-rows:auto auto;
+    align-content:center;
+    gap:0 18px;
+    min-height:510px;
+  }
+
+  .intro{
+    align-self:end;
+    text-align:start;
+    margin:0;
+    max-width:460px;
+  }
+
+  .tag{
+    font-size:13px;
+  }
+
+  h1{
+    margin-top:14px;
+    font-size:clamp(39px,4.1vw,54px);
+    line-height:1.07;
+  }
+
+  .lead{
+    margin:17px 0 0;
+    font-size:18px;
+    line-height:1.55;
+    max-width:390px;
+  }
+
+  .pitch{
+    align-items:flex-start;
+    align-self:start;
+    text-align:start;
+  }
+
+  .stats{
+    margin:24px 0;
+    max-width:385px;
+    padding-block:15px;
+  }
+
+  .stats li{
+    gap:6px;
+    font-size:15px;
+  }
+
+  .stats b{
+    font-size:30px;
+  }
+
+  .pitch .gold{
+    max-width:365px;
+    min-height:62px;
+    font-size:19px;
+  }
+
+  .fine{
+    margin:18px 0 0;
+    font-size:14px;
+  }
+
+  .fine a{
+    min-height:36px;
+  }
+
+  .build-line{
+    font-size:14px;
+  }
+
+  .art{
+    align-self:center;
+    padding:12px 0;
+  }
+
+  .duo{
+    width:100%;
+    max-width:640px;
+    height:clamp(445px,44vw,610px);
+  }
+
+  .duo>.hk{
+    right:61%;
+    bottom:7%;
+    height:81%;
+  }
+
+  .duo>.hy{
+    left:61%;
+    bottom:9%;
+    height:75%;
+  }
+
+  .preview{
+    max-width:52%;
+    border-radius:22px;
+    box-shadow:
+      0 0 0 5px rgba(7,10,16,.9),
+      0 0 0 6px rgba(255,255,255,.15),
+      0 20px 50px rgba(0,0,0,.65);
+  }
+
+  section.band{
+    padding-top:84px;
+  }
+
+  #game{
+    padding-top:62px;
+  }
+
+  .head{
+    margin-bottom:30px;
+  }
+
+  .head p:not(.over){
+    font-size:17px;
+  }
+
+  .beats{
+    --per-page:4;
+    gap:30px;
+  }
+
+  .screen{
+    width:100%;
+    max-width:230px;
+    border-radius:17px;
+  }
+
+  .beat-copy{
+    text-align:start;
+    margin-top:22px;
+    max-width:230px;
+  }
+
+  .beats h3{
+    font-size:23px;
+  }
+
+  .beats .beat-copy>p:last-child{
+    font-size:15px;
+  }
+
+  #heroes{
+    margin-top:36px;
+    padding-bottom:58px;
+  }
+
+  .elements{
+    margin-bottom:24px;
+    gap:12px 24px;
+  }
+
+  .elements li{
+    font-size:15px;
+  }
+
+  .roster{
+    --columns:5;
+    --per-page:10;
+    gap:16px;
+  }
+
+  .roster span{
+    font-size:16px;
+    padding-bottom:13px;
+  }
+
+  #worlds{
+    padding-top:56px;
+  }
+
+  .realms{
+    --per-page:6;
+    gap:14px;
+  }
+
+  .realms>li{
+    aspect-ratio:3/4.6;
+  }
+
+  .realms b{
+    font-size:19px;
+  }
+
+  .realms .cap{
+    inset-inline:13px;
+    bottom:15px;
+  }
+
+  .arena-details{
+    margin-top:27px;
+  }
+
+  .floors-h{
+    min-height:62px;
+    font-size:20px;
+  }
+
+  .floors{
+    gap:14px;
+    padding-top:22px;
+  }
+
+  .floors span{
+    font-size:12px;
+  }
+
+  #get{
+    padding-top:90px;
+    padding-bottom:36px;
+  }
+
+  .panel{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:46px;
+    padding:44px;
+  }
+
+  .panel h3.how{
+    margin-top:0;
+    padding-top:0;
+    border:0;
+  }
+
+  .panel p[data-t=gP]{
+    font-size:16px;
+  }
+
+  .file{
+    gap:0 18px;
+  }
+
+  .file li{
+    font-size:14px;
+    padding-block:12px;
+  }
+
+  .steps li{
+    font-size:16px;
+  }
+
+  .getrow{
+    max-width:385px;
+    margin-top:26px;
+  }
+
+  .getrow .gold{
+    min-height:62px;
+    font-size:18px;
+  }
+
+  .quiet,.alt{
+    text-align:start;
+  }
+
+  .panel:has(#dl[role="button"]) .quiet,
+  .panel:has(#dl[role="button"]) .alt{
+    text-align:center;
+  }
+}
+
+@media(min-width:1200px){
+  .hero-layout{
+    gap:0 40px;
+  }
+
+  .duo{
+    height:590px;
+  }
+
+  .key{
+    padding-top:calc(var(--bar-height) + 64px);
+    padding-bottom:70px;
+  }
+
+  .panel{
+    padding:48px;
+    gap:60px;
+  }
+}
+
+/* ==========================================================
+   ACCESSIBILITY AND MOTION
+   ========================================================== */
+
+@media(prefers-reduced-motion:reduce){
+  html{
+    scroll-behavior:auto;
+  }
+
+  *,*::before,*::after{
+    animation:none!important;
+    transition:none!important;
+  }
 }
 </style>
+</head>
+
+<body>
 
 <header class="bar" id="bar">
-  <a class="mark" href="#top" lang="en">Monster <b>Arena</b></a>
+  <a class="mark" href="#top" lang="en">
+    Monster <b>Arena</b>
+  </a>
+
   <div class="bar-end">
     <button class="lang" id="lang" type="button" hidden>English</button>
-    <a class="mini" href="#get" data-cta="mini">Beta</a>
+    <a class="mini" href="#get" data-cta="mini">Download</a>
   </div>
 </header>
 
 <main>
+
+<!-- ========================================================
+     OPENING
+     ======================================================== -->
+
 <section class="key" id="top">
+
   <div class="stage" aria-hidden="true">
-    <div class="sky fire"></div><div class="sky water"></div>
-    <div class="embers"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="sky fire"></div>
+    <div class="sky water"></div>
   </div>
-  <div class="art">
-    <div class="duo">
-      <img class="hy" src="assets/key_ysolde.webp" width="366" height="696" alt="Ysolde, The Tidecantor" data-alt="altY">
-      <img class="hk" src="assets/key_kael.webp" width="772" height="1480" alt="Kael, The Cinder Lancer" data-alt="altK">
-      <p class="names" lang="en" aria-hidden="true"><span><b>Kael</b><u>·</u><i>The Cinder Lancer</i></span><span><b>Ysolde</b><u>·</u><i>The Tidecantor</i></span></p>
+
+  <div class="hero-layout">
+
+    <div class="intro">
+      <p class="tag" data-t="tag">Android beta · Auto-battler</p>
+
+      <h1 data-t="h0">Pick four heroes.
+Take on the waves.</h1>
+
+      <p class="lead" data-t="b0">
+        Set your formation, watch your team fight, and fire the ultimate at the right moment.
+      </p>
     </div>
-  </div>
-  <div class="pitch">
-    <p class="tag" data-t="tag">Auto-battler · Android beta</p>
-    <h1 data-t="h0">Build a team. Break the bosses.</h1>
-    <p class="lead" data-t="b0">Collect heroes, set the formation, and fire the ultimate yourself.</p>
-    <a class="gold" href="#get" data-cta="cta0">The beta is coming. What to know</a>
-    <ul class="stats">
-      <li><b>10</b><span data-t="s1">worlds</span></li>
-      <li><b>58</b><span data-t="s2">heroes</span></li>
-      <li><b>6</b><span data-t="s3">elements</span></li>
-    </ul>
+
+    <div class="art">
+
+      <div class="duo">
+
+        <img
+          class="hy"
+          src="assets/key_ysolde.webp"
+          width="366"
+          height="696"
+          alt="Ysolde, The Tidecantor"
+          data-alt="altY"
+          decoding="async">
+
+        <img
+          class="hk"
+          src="assets/key_kael.webp"
+          width="772"
+          height="1480"
+          alt="Kael, The Cinder Lancer"
+          data-alt="altK"
+          decoding="async">
+
+        <!-- ==================================================
+             FUTURE PORTRAIT GAMEPLAY LOOP
+
+             This slot is intentionally hidden and empty.
+             It makes no network request.
+
+             When the actual gameplay file is available:
+             1. Insert the real video element inside this div.
+             2. Use muted, playsinline, loop and a poster.
+             3. Remove the hidden attribute from this div.
+
+             The existing battle poster will then be hidden
+             automatically by CSS.
+             ================================================== -->
+
+        <div
+          class="preview gameplay-slot"
+          id="gameplay-loop"
+          hidden></div>
+
+        <!-- CURRENT REAL BATTLE SCREENSHOT -->
+
+        <a
+          class="preview battle-poster"
+          href="assets/shot_battle.jpg"
+          target="_blank"
+          rel="noopener">
+
+          <img
+            src="assets/shot_battle.jpg"
+            width="600"
+            height="1333"
+            fetchpriority="high"
+            alt="A battle in Thornwild: the Judgement ultimate lands"
+            data-alt="a2">
+        </a>
+
+        <p class="names" lang="en" aria-hidden="true">
+          <span><b>Kael</b> · The Cinder Lancer</span>
+          <span><b>Ysolde</b> · The Tidecantor</span>
+        </p>
+
+      </div>
+    </div>
+
+    <div class="pitch">
+
+      <ul class="stats">
+        <li><b>58</b><span data-t="s2">heroes</span></li>
+        <li><b>10</b><span data-t="s1">worlds</span></li>
+        <li><b>6</b><span data-t="s3">elements</span></li>
+      </ul>
+
+      <a
+        class="gold"
+        href="#get"
+        data-cta="cta0">Download Android APK · ~1 GB</a>
+
+      <p class="fine">
+        <span id="c0n" data-t="c0n">Early build · Not on Google Play yet · Game in English</span>
+
+        <span id="c0s">
+          <a href="#install" data-t="c0h">How to install</a>
+        </span>
+      </p>
+
+      <p class="build-line" data-t="f5">Version 0.1.0 · 13 Dec 2026</p>
+
+    </div>
+
   </div>
 </section>
 
+<!-- ========================================================
+     ACTUAL GAME SCREENS
+     Battle first. Original image paths retained.
+     ======================================================== -->
+
 <section class="band" id="game">
+
   <div class="head rv">
     <p class="over" data-t="gO">The game</p>
-    <h2 data-t="gT">This is what it really looks like.</h2>
-    <p data-t="gS">No mock-ups. Four screens from the current Android build.</p>
-    <div class="nav"><button class="arrow" type="button" data-go="-1" data-for="beats" data-a="prev" aria-label="Previous"></button><button class="arrow" type="button" data-go="1" data-for="beats" data-a="next" aria-label="Next"></button></div>
+    <h2 data-t="gT">See the game in action.</h2>
+    <p data-t="gS">Four screens from the current Android build.</p>
+
+    <div class="nav">
+
+      <button
+        class="arrow"
+        type="button"
+        data-go="-1"
+        data-for="beats"
+        data-a="prev"
+        aria-controls="beats"
+        aria-label="Previous"></button>
+
+      <span
+        class="page-indicator"
+        aria-live="polite"
+        aria-atomic="true"></span>
+
+      <button
+        class="arrow"
+        type="button"
+        data-go="1"
+        data-for="beats"
+        data-a="next"
+        aria-controls="beats"
+        aria-label="Next"></button>
+
+    </div>
   </div>
+
   <ol class="rail beats" id="beats" tabindex="0">
-    <li class="rv" style="--c:var(--fire)"><figure class="screen"><img src="assets/shot_kael.jpg" width="540" height="1200" loading="lazy" alt="Hero page of Kael, The Cinder Lancer" data-alt="a1"></figure>
-      <p class="num">01</p><h3 data-t="k1">Collect heroes</h3><p data-t="p1">58 heroes across six elements. Summon them and build your team.</p></li>
-    <li class="rv" style="--c:var(--mystic)"><figure class="screen"><img src="assets/shot_battle.jpg" width="600" height="1333" loading="lazy" alt="A battle in Thornwild: the Judgement ultimate lands" data-alt="a2"></figure>
-      <p class="num">02</p><h3 data-t="k2">Let them fight</h3><p data-t="p2">Set the formation and the battle runs itself. The ultimate is yours to fire.</p></li>
-    <li class="rv" style="--c:var(--water)"><figure class="screen"><img src="assets/shot_ysolde.jpg" width="540" height="1200" loading="lazy" alt="Hero page of Ysolde, The Tidecantor" data-alt="a3"></figure>
-      <p class="num">03</p><h3 data-t="k3">Make them stronger</h3><p data-t="p3">Levels, stars and gear for every hero.</p></li>
-    <li class="rv" style="--c:var(--earth)"><figure class="screen"><img src="assets/shot_home.jpg" width="600" height="1333" loading="lazy" alt="Home camp: heroes around a fire under a great tree" data-alt="a4"></figure>
-      <p class="num">04</p><h3 data-t="k4">Come back every day</h3><p data-t="p4">A ten-world campaign, daily events and an arena.</p></li>
+
+    <li class="rv" style="--c:var(--mystic)">
+
+      <figure class="screen">
+        <a href="assets/shot_battle.jpg" target="_blank" rel="noopener">
+          <img
+            src="assets/shot_battle.jpg"
+            width="600"
+            height="1333"
+            loading="lazy"
+            decoding="async"
+            alt="A battle in Thornwild: the Judgement ultimate lands"
+            data-alt="a2">
+        </a>
+      </figure>
+
+      <div class="beat-copy">
+        <p class="num">01</p>
+        <h3 data-t="k2">Let them fight</h3>
+        <p data-t="p2">Set your formation. Your team fights automatically. You fire the ultimate.</p>
+      </div>
+
+    </li>
+
+    <li class="rv" style="--c:var(--fire)">
+
+      <figure class="screen">
+        <a href="assets/shot_kael.jpg" target="_blank" rel="noopener">
+          <img
+            src="assets/shot_kael.jpg"
+            width="540"
+            height="1200"
+            loading="lazy"
+            decoding="async"
+            alt="Hero page of Kael, The Cinder Lancer"
+            data-alt="a1">
+        </a>
+      </figure>
+
+      <div class="beat-copy">
+        <p class="num">02</p>
+        <h3 data-t="k1">Collect heroes</h3>
+        <p data-t="p1">Summon heroes from six elements and build your team.</p>
+      </div>
+
+    </li>
+
+    <li class="rv" style="--c:var(--water)">
+
+      <figure class="screen">
+        <a href="assets/shot_ysolde.jpg" target="_blank" rel="noopener">
+          <img
+            src="assets/shot_ysolde.jpg"
+            width="540"
+            height="1200"
+            loading="lazy"
+            decoding="async"
+            alt="Hero page of Ysolde, The Tidecantor"
+            data-alt="a3">
+        </a>
+      </figure>
+
+      <div class="beat-copy">
+        <p class="num">03</p>
+        <h3 data-t="k3">Make them stronger</h3>
+        <p data-t="p3">Levels, stars and gear for every hero.</p>
+      </div>
+
+    </li>
+
+    <li class="rv" style="--c:var(--earth)">
+
+      <figure class="screen">
+        <a href="assets/shot_home.jpg" target="_blank" rel="noopener">
+          <img
+            src="assets/shot_home.jpg"
+            width="600"
+            height="1333"
+            loading="lazy"
+            decoding="async"
+            alt="Home camp: heroes around a fire under a great tree"
+            data-alt="a4">
+        </a>
+      </figure>
+
+      <div class="beat-copy">
+        <p class="num">04</p>
+        <h3 data-t="k4">Explore the campaign</h3>
+        <p data-t="p4">A ten-world campaign, daily events and an arena.</p>
+      </div>
+
+    </li>
+
   </ol>
 </section>
 
+<!-- ========================================================
+     HEROES
+     Existing sprite and portrait ordering retained.
+     ======================================================== -->
+
 <section class="band" id="heroes">
+
   <div class="head rv">
     <p class="over" data-t="hO">Heroes</p>
-    <h2 data-t="hH">58 heroes. Who makes your team?</h2>
-    <p data-t="hP">Thirty of them, straight from the game.</p>
-    <div class="nav"><button class="arrow" type="button" data-go="-1" data-for="roster" data-a="prev" aria-label="Previous"></button><button class="arrow" type="button" data-go="1" data-for="roster" data-a="next" aria-label="Next"></button></div>
+    <h2 data-t="hH">Who makes your team?</h2>
+    <p data-t="hP">Meet some of the 58 heroes.</p>
+
+    <div class="nav">
+
+      <button
+        class="arrow"
+        type="button"
+        data-go="-1"
+        data-for="roster"
+        data-a="prev"
+        aria-controls="roster"
+        aria-label="Previous"></button>
+
+      <span
+        class="page-indicator"
+        aria-live="polite"
+        aria-atomic="true"></span>
+
+      <button
+        class="arrow"
+        type="button"
+        data-go="1"
+        data-for="roster"
+        data-a="next"
+        aria-controls="roster"
+        aria-label="Next"></button>
+
+    </div>
   </div>
+
   <ul class="elements rv" id="elements" aria-label="Elements">
-    <li style="--c:var(--fire)" data-t="e0">Fire</li><li style="--c:var(--water)" data-t="e1">Water</li><li style="--c:var(--nature)" data-t="e2">Nature</li>
-    <li style="--c:var(--earth)" data-t="e3">Earth</li><li style="--c:var(--mystic)" data-t="e5">Mystic</li><li style="--c:var(--ghost)" data-t="e4">Ghost</li>
+
+    <li style="--c:var(--fire)" data-t="e0">Fire</li>
+    <li style="--c:var(--water)" data-t="e1">Water</li>
+    <li style="--c:var(--nature)" data-t="e2">Nature</li>
+    <li style="--c:var(--earth)" data-t="e3">Earth</li>
+    <li style="--c:var(--mystic)" data-t="e5">Mystic</li>
+    <li style="--c:var(--ghost)" data-t="e4">Ghost</li>
+
   </ul>
+
   <ul class="roster" id="roster" tabindex="0"></ul>
-  <p class="more rv" data-t="hM">The rest are waiting inside the game.</p>
+
 </section>
+
+<!-- ========================================================
+     WORLDS
+     ======================================================== -->
 
 <section class="band" id="worlds">
+
   <div class="head rv">
+
     <p class="over" data-t="wO">Worlds</p>
     <h2 data-t="wH">Ten worlds. A boss at every gate.</h2>
-    <p data-t="wP">Every world has its own monsters, its own arena and a boss waiting at the end.</p>
-    <div class="nav"><button class="arrow" type="button" data-go="-1" data-for="realms" data-a="prev" aria-label="Previous"></button><button class="arrow" type="button" data-go="1" data-for="realms" data-a="next" aria-label="Next"></button></div>
+    <p data-t="wP">Each world has its own monsters, arena and boss.</p>
+
+    <div class="nav">
+
+      <button
+        class="arrow"
+        type="button"
+        data-go="-1"
+        data-for="realms"
+        data-a="prev"
+        aria-controls="realms"
+        aria-label="Previous"></button>
+
+      <span
+        class="page-indicator"
+        aria-live="polite"
+        aria-atomic="true"></span>
+
+      <button
+        class="arrow"
+        type="button"
+        data-go="1"
+        data-for="realms"
+        data-a="next"
+        aria-controls="realms"
+        aria-label="Next"></button>
+
+    </div>
   </div>
+
   <ul class="rail realms" id="realms" tabindex="0">
-    <li class="rv" style="--c:var(--fire);--img:url(assets/bg_fire.jpg)"><div class="cap"><b lang="en">Ember Rift</b><em data-t="e0">Fire</em></div></li>
-    <li class="rv" style="--c:var(--water);--img:url(assets/bg_water.jpg)"><div class="cap"><b lang="en">Drowned Reef</b><em data-t="e1">Water</em></div></li>
-    <li class="rv" style="--c:var(--nature);--img:url(assets/bg_nature.jpg)"><div class="cap"><b lang="en">Thornwild</b><em data-t="e2">Nature</em></div></li>
-    <li class="rv" style="--c:var(--earth);--img:url(assets/bg_earth.jpg)"><div class="cap"><b lang="en">Dune Spire</b><em data-t="e3">Earth</em></div></li>
-    <li class="rv" style="--c:var(--ghost);--img:url(assets/bg_ghost.jpg)"><div class="cap"><b lang="en">Veil of Mourning</b><em data-t="e4">Ghost</em></div></li>
-    <li class="rv" style="--c:var(--mystic);--img:url(assets/bg_mystic.jpg)"><div class="cap"><b lang="en">Crystal Abyss</b><em data-t="e5">Mystic</em></div></li>
+
+    <li class="rv" style="--c:var(--fire);--img:url(assets/bg_fire.jpg)">
+      <div class="cap">
+        <b lang="en">Ember Rift</b>
+        <em data-t="e0">Fire</em>
+      </div>
+    </li>
+
+    <li class="rv" style="--c:var(--water);--img:url(assets/bg_water.jpg)">
+      <div class="cap">
+        <b lang="en">Drowned Reef</b>
+        <em data-t="e1">Water</em>
+      </div>
+    </li>
+
+    <li class="rv" style="--c:var(--nature);--img:url(assets/bg_nature.jpg)">
+      <div class="cap">
+        <b lang="en">Thornwild</b>
+        <em data-t="e2">Nature</em>
+      </div>
+    </li>
+
+    <li class="rv" style="--c:var(--earth);--img:url(assets/bg_earth.jpg)">
+      <div class="cap">
+        <b lang="en">Dune Spire</b>
+        <em data-t="e3">Earth</em>
+      </div>
+    </li>
+
+    <li class="rv" style="--c:var(--ghost);--img:url(assets/bg_ghost.jpg)">
+      <div class="cap">
+        <b lang="en">Veil of Mourning</b>
+        <em data-t="e4">Ghost</em>
+      </div>
+    </li>
+
+    <li class="rv" style="--c:var(--mystic);--img:url(assets/bg_mystic.jpg)">
+      <div class="cap">
+        <b lang="en">Crystal Abyss</b>
+        <em data-t="e5">Mystic</em>
+      </div>
+    </li>
+
   </ul>
-  <p class="floors-h rv" data-t="fH">And inside, every world fights on its own floor.</p>
-  <ul class="rail floors" id="floors" tabindex="0" aria-label="Arenas">
-    <li style="--x:0"><i role="img" aria-label="World 4"></i><span data-t="w4">World 4</span></li>
-    <li style="--x:1"><i role="img" aria-label="World 5"></i><span data-t="w5">World 5</span></li>
-    <li style="--x:2"><i role="img" aria-label="World 6"></i><span data-t="w6">World 6</span></li>
-    <li style="--x:3"><i role="img" aria-label="World 7"></i><span data-t="w7">World 7</span></li>
-    <li style="--x:4"><i role="img" aria-label="World 8"></i><span data-t="w8">World 8</span></li>
-    <li style="--x:5"><i role="img" aria-label="World 9"></i><span data-t="w9">World 9</span></li>
-    <li style="--x:6"><i role="img" aria-label="World 10"></i><span data-t="w10">World 10</span></li>
-  </ul>
+
+  <details class="arena-details">
+
+    <summary class="floors-h rv" data-t="fH">
+      Each world has its own arena.
+    </summary>
+
+    <ul class="rail floors" id="floors" tabindex="0" aria-label="Arenas">
+
+      <li style="--x:0">
+        <i role="img" aria-label="World 4"></i>
+        <span data-t="w4">World 4</span>
+      </li>
+
+      <li style="--x:1">
+        <i role="img" aria-label="World 5"></i>
+        <span data-t="w5">World 5</span>
+      </li>
+
+      <li style="--x:2">
+        <i role="img" aria-label="World 6"></i>
+        <span data-t="w6">World 6</span>
+      </li>
+
+      <li style="--x:3">
+        <i role="img" aria-label="World 7"></i>
+        <span data-t="w7">World 7</span>
+      </li>
+
+      <li style="--x:4">
+        <i role="img" aria-label="World 8"></i>
+        <span data-t="w8">World 8</span>
+      </li>
+
+      <li style="--x:5">
+        <i role="img" aria-label="World 9"></i>
+        <span data-t="w9">World 9</span>
+      </li>
+
+      <li style="--x:6">
+        <i role="img" aria-label="World 10"></i>
+        <span data-t="w10">World 10</span>
+      </li>
+
+    </ul>
+  </details>
+
 </section>
 
+<!-- ========================================================
+     DOWNLOAD AND INSTALLATION
+     ======================================================== -->
+
 <section class="band" id="get">
-  <div class="panel rv">
-    <div class="pl">
-      <h2 data-t="gH">Download. Play. Tell it straight.</h2>
-      <p data-t="gP">An early Android beta, a long way from a store release. What matters: where you got stuck, what broke and what felt unfinished.</p>
-      <ul class="file" aria-label="File">
-        <li lang="en">Android</li><li lang="en">APK</li><li data-t="f1">About 1 GB</li><li data-t="f2">Game UI in English</li><li data-t="f3">No real payments</li>
-      </ul>
-      <div class="getrow"><a class="gold" id="dl" aria-disabled="true">Build 18 is on its way</a><p class="quiet" id="dlNote">The link will show up here as soon as the build is up.</p></div>
-    </div>
-    <div class="pr">
-      <h3 class="how" data-t="iH">How to install</h3>
-      <ol class="steps">
-        <li data-t="st1">Download the APK to your Android phone. It is about 1 GB, so use Wi‑Fi.</li>
-        <li data-t="st2">Open the file and allow the install when Android asks.</li>
-        <li data-t="st3">Play 10 to 15 minutes, then say what you think.</li>
-      </ol>
-      <h3 data-t="nH">Good to know</h3>
-      <ul class="notes">
-        <li data-t="n1">Android only for now, and the game itself is in English.</li>
-        <li data-t="n2">No real payments. Nothing is for sale.</li>
-        <li data-t="n3">Progress is saved on your phone and may reset between builds.</li>
-        <li data-t="n4">A screenshot or a recording of a bug beats any description.</li>
-      </ul>
+
+  <div class="panel-wrap">
+
+    <div class="panel rv">
+
+      <div class="pl">
+
+        <h2 data-t="gH">Try the Android beta.</h2>
+
+        <p data-t="gP">
+          An early build, not on Google Play yet. Download the APK directly from this page.
+        </p>
+
+        <ul class="file" aria-label="File">
+
+          <li data-t="f5">Version 0.1.0 · 13 Dec 2026</li>
+          <li data-t="f1">About 1 GB</li>
+          <li data-t="f0">Android only</li>
+          <li data-t="f2">Game UI in English</li>
+          <li data-t="f4">Direct APK, not on Google Play</li>
+          <li data-t="f3">No real payments</li>
+
+        </ul>
+
+        <div class="getrow">
+
+          <a
+            class="gold"
+            id="dl"
+            aria-disabled="true">The build is on its way</a>
+
+          <p class="quiet" id="dlNote">
+            The link will show up here as soon as the build is up.
+          </p>
+
+          <p class="alt" id="alt" hidden>
+            <button type="button" id="altB"></button>
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="pr">
+
+        <h3 class="how" id="install" data-t="iH">How to install</h3>
+
+        <ol class="steps">
+
+          <li data-t="st1">
+            Download the APK to your Android phone. It is about 1 GB, so use Wi‑Fi.
+          </li>
+
+          <li data-t="st2">
+            Open the downloaded file. Android may ask you to allow your browser or file manager to install apps from outside Google Play.
+          </li>
+
+          <li data-t="st3">
+            If you choose to install, you can turn that permission off again afterwards.
+          </li>
+
+        </ol>
+
+        <p class="warn" data-t="stW">
+          If Android or Play Protect reports a security problem, stop and do not install.
+        </p>
+
+        <h3 data-t="nH">Good to know</h3>
+
+        <ul class="notes">
+
+          <li data-t="n3">
+            Progress is saved on your phone and may reset between builds.
+          </li>
+
+          <li data-t="n2">
+            No real payments. Nothing is for sale.
+          </li>
+
+          <li data-t="n1">
+            Android only for now, and the game itself is in English.
+          </li>
+
+          <li data-t="n4">
+            The download is large, so Wi‑Fi is the better choice.
+          </li>
+
+        </ul>
+
+      </div>
+
     </div>
   </div>
 </section>
+
 </main>
-<footer><a class="mark" href="#top" lang="en">Monster <b>Arena</b></a><span data-t="foot">Monster Arena is in development. Everything on this page can still change.</span></footer>
+
+<!-- ========================================================
+     STICKY ANDROID DOWNLOAD
+     ======================================================== -->
+
+<div class="stick" id="stick">
+
+  <a
+    class="gold"
+    id="stickA"
+    href="#get"
+    data-cta="stick">Download Android APK · ~1 GB</a>
+
+</div>
+
+<footer>
+
+  <a class="mark" href="#top" lang="en">
+    Monster <b>Arena</b>
+  </a>
+
+  <span data-t="foot">
+    Monster Arena is in development. Everything on this page can still change.
+  </span>
+
+</footer>
 
 <script>
 (function(){
 "use strict";
-/* ---------- words ---------- */
+
+/* ==========================================================
+   TRANSLATION TABLES
+   Unicode isolates, non-breaking spaces and non-breaking
+   hyphens are retained in the relevant strings.
+   ========================================================== */
+
 var T={
- en:{mini:"Download",miniW:"Beta",tag:"Auto-battler · Android beta",
-  h0:"Build a team. Break the bosses.",
-  b0:"Collect heroes, set the formation, and fire the ultimate yourself.",
-  cta0:"Download the beta",cta0W:"The beta is coming. What to know",s1:"worlds",s2:"heroes",s3:"elements",
-  altK:"Kael, The Cinder Lancer",altY:"Ysolde, The Tidecantor",
-  gO:"The game",gT:"This is what it really looks like.",gS:"No mock-ups. Four screens from the current Android build.",
-  k1:"Collect heroes",p1:"58 heroes across six elements. Summon them and build your team.",
-  k2:"Let them fight",p2:"Set the formation and the battle runs itself. The ultimate is yours to fire.",
-  k3:"Make them stronger",p3:"Levels, stars and gear for every hero.",
-  k4:"Come back every day",p4:"A ten-world campaign, daily events and an arena.",
-  a1:"Hero page of Kael, The Cinder Lancer",a2:"A battle in Thornwild: the Judgement ultimate lands",a3:"Hero page of Ysolde, The Tidecantor",a4:"Home camp: heroes around a fire under a great tree",
-  hO:"Heroes",hH:"58 heroes. Who makes your team?",hP:"Thirty of them, straight from the game.",hM:"The rest are waiting inside the game.",
-  e0:"Fire",e1:"Water",e2:"Nature",e3:"Earth",e4:"Ghost",e5:"Mystic",elements:"Elements",
-  wO:"Worlds",wH:"Ten worlds. A boss at every gate.",wP:"Every world has its own monsters, its own arena and a boss waiting at the end.",
-  fH:"And inside, every world fights on its own floor.",
-  w4:"World 4",w5:"World 5",w6:"World 6",w7:"World 7",w8:"World 8",w9:"World 9",w10:"World 10",arenas:"Arenas",
-  gH:"Download. Play. Tell it straight.",
-  gP:"An early Android beta, a long way from a store release. What matters: where you got stuck, what broke and what felt unfinished.",
-  f1:"About 1 GB",f2:"Game UI in English",f3:"No real payments",file:"File",iH:"How to install",
-  dl:"Download the APK",dlWait:"Build 18 is on its way",
-  dlNote:"The link will show up here as soon as the build is up.",dlMeta:"APK for Android, about 1 GB",
+
+ en:{
+  mini:"Download",
+  miniW:"Beta",
+  tag:"Android beta · Auto-battler",
+
+  h0:"Pick four heroes.\nTake on the waves.",
+
+  b0:"Set your formation, watch your team fight, and fire the ultimate at the right moment.",
+
+  cta0:"Download Android APK · ~1 GB",
+  cta0W:"The beta is coming. What to know",
+
+  s1:"worlds",
+  s2:"heroes",
+  s3:"elements",
+
+  altK:"Kael, The Cinder Lancer",
+  altY:"Ysolde, The Tidecantor",
+
+  gO:"The game",
+  gT:"See the game in action.",
+  gS:"Four screens from the current Android build.",
+
+  k1:"Collect heroes",
+  p1:"Summon heroes from six elements and build your team.",
+
+  k2:"Let them fight",
+  p2:"Set your formation. Your team fights automatically. You fire the ultimate.",
+
+  k3:"Make them stronger",
+  p3:"Levels, stars and gear for every hero.",
+
+  k4:"Explore the campaign",
+  p4:"A ten-world campaign, daily events and an arena.",
+
+  a1:"Hero page of Kael, The Cinder Lancer",
+  a2:"A battle in Thornwild: the Judgement ultimate lands",
+  a3:"Hero page of Ysolde, The Tidecantor",
+  a4:"Home camp: heroes around a fire under a great tree",
+
+  hO:"Heroes",
+  hH:"Who makes your team?",
+  hP:"Meet some of the 58 heroes.",
+  hM:"The rest are waiting inside the game.",
+
+  e0:"Fire",
+  e1:"Water",
+  e2:"Nature",
+  e3:"Earth",
+  e4:"Ghost",
+  e5:"Mystic",
+  elements:"Elements",
+
+  wO:"Worlds",
+  wH:"Ten worlds. A boss at every gate.",
+  wP:"Each world has its own monsters, arena and boss.",
+
+  fH:"Each world has its own arena.",
+
+  w4:"World 4",
+  w5:"World 5",
+  w6:"World 6",
+  w7:"World 7",
+  w8:"World 8",
+  w9:"World 9",
+  w10:"World 10",
+  arenas:"Arenas",
+
+  gH:"Try the Android beta.",
+
+  gP:"An early build, not on Google Play yet. Download the APK directly from this page.",
+
+  f1:"About 1 GB",
+  f2:"Game UI in English",
+  f3:"No real payments",
+  file:"File",
+  iH:"How to install",
+
+  dl:"Download Android APK · ~1 GB",
+  dlWait:"The build is on its way",
+
+  dlNote:"The link will show up here as soon as the build is up.",
+  dlMeta:"The download starts right away. Use Wi‑Fi.",
+
   st1:"Download the APK to your Android phone. It is about 1 GB, so use Wi‑Fi.",
-  st2:"Open the file and allow the install when Android asks. It asks because the game is not on Google Play yet.",
-  st3:"Play 10 to 15 minutes, then say what you think.",
+
+  st2:"Open the downloaded file. Android may ask you to allow your browser or file manager to install apps from outside Google Play.",
+
+  st3:"If you choose to install, you can turn that permission off again afterwards.",
+
   nH:"Good to know",
+
   n1:"Android only for now, and the game itself is in English.",
   n2:"No real payments. Nothing is for sale.",
   n3:"Progress is saved on your phone and may reset between builds.",
-  n4:"A screenshot or a recording of a bug beats any description.",
+  n4:"The download is large, so Wi‑Fi is the better choice.",
+
   foot:"Monster Arena is in development. Everything on this page can still change.",
-  other:"עברית",prev:"Previous",next:"Next"},
- he:{mini:"להורדה",miniW:"הבטא",tag:"Auto-battler · בטא לאנדרואיד",
-  h0:"בונים קבוצה. שוברים בוסים.",
-  b0:"אוספים גיבורים, מסדרים מערך, ואת האולטימייט משחררים אתם.",
-  cta0:"תורידו את הבטא",cta0W:"הבטא בדרך. מה צריך לדעת",s1:"עולמות",s2:"גיבורים",s3:"אלמנטים",
-  altK:"Kael, The Cinder Lancer",altY:"Ysolde, The Tidecantor",
-  gO:"המשחק",gT:"ככה זה נראה באמת.",gS:"בלי הדמיות. ארבעה מסכים ישר מהבילד.",
-  k1:"אוספים גיבורים",p1:"58 גיבורים בשישה אלמנטים. אוספים אותם ובונים קבוצה.",
-  k2:"נותנים להם להילחם",p2:"מסדרים מערך והקרב רץ לבד. את האולטימייט משחררים אתם.",
-  k3:"מחזקים אותם",p3:"רמות, כוכבים וציוד לכל גיבור.",
-  k4:"חוזרים כל יום",p4:"קמפיין של עשרה עולמות, אירועים יומיים וזירה.",
-  a1:"מסך הגיבור של Kael, The Cinder Lancer",a2:"קרב ב‑Thornwild: האולטימייט Judgement נוחת",a3:"מסך הגיבור של Ysolde, The Tidecantor",a4:"מסך הבית: גיבורים סביב מדורה מתחת לעץ ענק",
-  hO:"הגיבורים",hH:"58 גיבורים. את מי לוקחים?",hP:"שלושים מהם, ישר מתוך המשחק.",hM:"את השאר תפגשו בפנים.",
-  e0:"אש",e1:"מים",e2:"טבע",e3:"אדמה",e4:"רוחות",e5:"מיסטי",elements:"אלמנטים",
-  wO:"העולמות",wH:"עשרה עולמות. בכל שער מחכה בוס.",wP:"בכל עולם מפלצות משלו, זירה משלו ובוס שמחכה בסוף.",
-  fH:"ובפנים, כל עולם נלחם על רצפה משלו.",
-  w4:"עולם 4",w5:"עולם 5",w6:"עולם 6",w7:"עולם 7",w8:"עולם 8",w9:"עולם 9",w10:"עולם 10",arenas:"זירות",
-  gH:"תורידו. תשחקו. תגידו את האמת.",
-  gP:"בטא מוקדמת לאנדרואיד, עוד רחוקה מהחנות. מה שחשוב לשמוע: איפה נתקעתם, מה נשבר ומה הרגיש לא גמור.",
-  f1:"בערך \u20661 GB\u2069",f2:"המשחק באנגלית",f3:"בלי תשלומים אמיתיים",file:"הקובץ",iH:"איך מתקינים",
-  dl:"תורידו את ה‑APK",dlWait:"Build 18 בדרך",
-  dlNote:"הקישור יופיע כאן ברגע שהבילד יעלה.",dlMeta:"APK לאנדרואיד, בערך \u20661 GB\u2069",
+
+  miniI:"Android only",
+
+  stick:"Download Android APK · ~1 GB",
+  stickW:"The build is on its way",
+
+  c0n:"Early build · Not on Google Play yet · Game in English",
+  c0h:"How to install",
+
+  f0:"Android only",
+  f4:"Direct APK, not on Google Play",
+  f5:"Version 0.1.0 · 13 Dec 2026",
+
+  stW:"If Android or Play Protect reports a security problem, stop and do not install.",
+
+  iosN:"This beta is Android only. There is no iPhone build yet.",
+  iosB:"Share with a friend on Android",
+  iosDone:"Link copied",
+  iosAlt:"Looking for the Android download?",
+
+  other:"עברית",
+  prev:"Previous",
+  next:"Next"
+ },
+
+ he:{
+  mini:"להורדה",
+  miniW:"הבטא",
+  tag:"בטא לאנדרואיד · Auto-battler",
+
+  h0:"בוחרים ארבעה גיבורים.\nיוצאים מול הגלים.",
+
+  b0:"מסדרים מערך, הקבוצה נלחמת, ואת האולטימייט משחררים ברגע הנכון.",
+
+  cta0:"הורדת APK לאנדרואיד · \u2066~1 GB\u2069",
+  cta0W:"הבטא בדרך. מה צריך לדעת",
+
+  s1:"עולמות",
+  s2:"גיבורים",
+  s3:"אלמנטים",
+
+  altK:"Kael, The Cinder Lancer",
+  altY:"Ysolde, The Tidecantor",
+
+  gO:"המשחק",
+  gT:"ככה המשחק נראה.",
+  gS:"ארבעה מסכים מהבילד הנוכחי לאנדרואיד.",
+
+  k1:"אוספים גיבורים",
+  p1:"אוספים גיבורים משישה אלמנטים ובונים קבוצה.",
+
+  k2:"נותנים להם להילחם",
+  p2:"מסדרים מערך והקרב רץ לבד. את האולטימייט משחררים אתם.",
+
+  k3:"מחזקים אותם",
+  p3:"רמות, כוכבים וציוד לכל גיבור.",
+
+  k4:"יוצאים לקמפיין",
+  p4:"קמפיין של עשרה עולמות, אירועים יומיים וזירה.",
+
+  a1:"מסך הגיבור של Kael, The Cinder Lancer",
+  a2:"קרב ב‑Thornwild: האולטימייט Judgement נוחת",
+  a3:"מסך הגיבור של Ysolde, The Tidecantor",
+  a4:"מסך הבית: גיבורים סביב מדורה מתחת לעץ ענק",
+
+  hO:"הגיבורים",
+  hH:"את מי לוקחים לקבוצה?",
+  hP:"הכירו כמה מתוך 58 הגיבורים.",
+  hM:"את השאר תפגשו בפנים.",
+
+  e0:"אש",
+  e1:"מים",
+  e2:"טבע",
+  e3:"אדמה",
+  e4:"רוחות",
+  e5:"מיסטי",
+  elements:"אלמנטים",
+
+  wO:"העולמות",
+  wH:"עשרה עולמות. בכל שער מחכה בוס.",
+  wP:"בכל עולם מפלצות משלו, זירה משלו ובוס שמחכה בסוף.",
+
+  fH:"לכל עולם יש זירה משלו.",
+
+  w4:"עולם 4",
+  w5:"עולם 5",
+  w6:"עולם 6",
+  w7:"עולם 7",
+  w8:"עולם 8",
+  w9:"עולם 9",
+  w10:"עולם 10",
+  arenas:"זירות",
+
+  gH:"נסו את הבטא לאנדרואיד.",
+
+  gP:"גרסה מוקדמת, שעוד לא נמצאת ב‑Google Play. את ה‑APK מורידים ישירות מהעמוד הזה.",
+
+  f1:"בערך \u20661 GB\u2069",
+  f2:"המשחק באנגלית",
+  f3:"בלי תשלומים אמיתיים",
+  file:"הקובץ",
+  iH:"איך מתקינים",
+
+  dl:"הורדת APK לאנדרואיד · \u2066~1 GB\u2069",
+  dlWait:"הבילד בדרך",
+
+  dlNote:"הקישור יופיע כאן ברגע שהבילד יעלה.",
+  dlMeta:"ההורדה מתחילה מיד. עדיף ב‑Wi‑Fi.",
+
   st1:"מורידים את ה‑APK לטלפון אנדרואיד. הקובץ שוקל בערך \u20661 GB\u2069, אז עדיף ב‑Wi‑Fi.",
-  st2:"פותחים את הקובץ ומאשרים התקנה כשאנדרואיד שואל. הוא שואל כי המשחק עוד לא ב‑Google Play.",
-  st3:"משחקים \u206610–15\u2069 דקות וכותבים מה חשבתם.",
+
+  st2:"פותחים את הקובץ שהורדתם. ייתכן שאנדרואיד יבקש לאשר לדפדפן או למנהל הקבצים להתקין אפליקציות מחוץ ל‑Google Play.",
+
+  st3:"אם בחרתם להתקין, אפשר לבטל את ההרשאה הזו אחרי ההתקנה.",
+
   nH:"כדאי לדעת",
+
   n1:"כרגע אנדרואיד בלבד, והמשחק עצמו באנגלית.",
   n2:"אין תשלומים אמיתיים. לא קונים כלום.",
   n3:"ההתקדמות נשמרת על הטלפון, ויכול להיות שתתאפס בין בילדים.",
-  n4:"צילום מסך או הקלטה של באג שווים יותר מכל תיאור.",
+  n4:"ההורדה גדולה, אז עדיף ב‑Wi‑Fi.",
+
   foot:"Monster Arena בפיתוח. כל מה שכאן עוד יכול להשתנות.",
-  other:"English",prev:"הקודם",next:"הבא"}
+
+  miniI:"אנדרואיד בלבד",
+
+  stick:"הורדת APK לאנדרואיד · \u2066~1 GB\u2069",
+  stickW:"הבילד בדרך",
+
+  c0n:"גרסה מוקדמת · עוד לא ב‑Google Play · המשחק באנגלית",
+  c0h:"איך מתקינים",
+
+  f0:"אנדרואיד בלבד",
+  f4:"APK ישיר, לא ב‑Google Play",
+  f5:"גרסה \u20660.1.0\u2069 · \u206613.12.2026\u2069",
+
+  stW:"אם אנדרואיד או Play Protect מתריעים על בעיית אבטחה, עצרו ואל תתקינו.",
+
+  iosN:"הבטא לאנדרואיד בלבד. עדיין אין גרסה לאייפון.",
+  iosB:"שלחו לחבר עם אנדרואיד",
+  iosDone:"הקישור הועתק",
+  iosAlt:"מחפשים את ההורדה לאנדרואיד?",
+
+  other:"English",
+  prev:"הקודם",
+  next:"הבא"
+ }
+
 };
-/* Hebrew overrides: put a new headline here (h0) without touching the table above. */
+
+/* Hebrew overrides retained for future copy revisions. */
+
 var HE2={};
-for(var hk in HE2) T.he[hk]=HE2[hk];
-var root=document.documentElement, lang="en";   /* English only for now; the Hebrew table stays for later */
+
+for(var hk in HE2){
+  T.he[hk]=HE2[hk];
+}
+
+/* ==========================================================
+   LANGUAGE INITIALIZATION
+   URL preference > saved preference > browser language.
+   ========================================================== */
+
+var root=document.documentElement;
+var lang="en";
+
+(function(){
+  var requested="";
+  var saved="";
+
+  try{
+    requested=new URLSearchParams(location.search).get("lang")||"";
+  }catch(e){}
+
+  try{
+    saved=localStorage.getItem("ma_lang")||"";
+  }catch(e){}
+
+  if(requested==="he"||requested==="en"){
+    lang=requested;
+  }
+  else if(saved==="he"||saved==="en"){
+    lang=saved;
+  }
+  else{
+    var browserLanguage=
+      (navigator.languages&&navigator.languages[0])||
+      navigator.language||
+      "";
+
+    lang=/^(he|iw)(-|$)/i.test(browserLanguage)?"he":"en";
+  }
+
+  root.lang=lang;
+  root.dir=lang==="he"?"rtl":"ltr";
+})();
+
 root.classList.add("js");
 
 var reduce=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
 var DL="https://github.com/Yakirasor12/monster-arena/releases/download/b22/MonsterArena_0.1.0_2026-12-13_0355.apk";   /* the APK link; empty until the build is up */
+/* an iPhone or iPad cannot install an APK: there the buttons share the page instead of offering a file */
+var ua=navigator.userAgent||"", IOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1), showAndroid=false;
+function ios(){ return IOS&&!showAndroid; }
+function count(name){ try{ if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:name,title:name,event:true}); }catch(e){} }
+function share(btn){
+  var url=location.origin+location.pathname, d=T[lang];
+  function done(){ btn.textContent=d.iosDone; setTimeout(function(){ if(ios()) btn.textContent=T[lang].iosB; },2200); }
+  count("share");
+  if(navigator.share){ navigator.share({title:"Monster Arena",url:url}).catch(function(){}); return; }
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(done,function(){}); }
+}
+function asButton(a){ a.removeAttribute("href"); a.removeAttribute("aria-disabled"); a.setAttribute("role","button"); a.tabIndex=0; a.textContent=T[lang].iosB; }
+function asLink(a,href){ a.removeAttribute("role"); a.removeAttribute("tabindex"); a.setAttribute("href",href); a.rel="noopener"; a.removeAttribute("aria-disabled"); }
 function dl(){
-  var a=document.getElementById("dl"); if(!a) return;
-  if(DL){ a.href=DL; a.target="_blank"; a.rel="noopener"; a.removeAttribute("aria-disabled"); a.textContent=T[lang].dl; }
-  else { a.removeAttribute("href"); a.setAttribute("aria-disabled","true"); a.textContent=T[lang].dlWait; }
-  var nt=document.getElementById("dlNote"); if(nt) nt.textContent=T[lang][DL?"dlMeta":"dlNote"];
-  var c=document.querySelectorAll("[data-cta]");      /* top calls-to-action promise a download only when there is one */
-  for(var i=0;i<c.length;i++) c[i].textContent=T[lang][c[i].getAttribute("data-cta")+(DL?"":"W")];
+  var a=document.getElementById("dl"), d=T[lang], i; if(!a) return;
+  if(ios()) asButton(a);
+  else if(DL){ asLink(a,DL); a.textContent=d.dl; }
+  else { a.removeAttribute("href"); a.removeAttribute("role"); a.setAttribute("aria-disabled","true"); a.textContent=d.dlWait; }
+  var nt=document.getElementById("dlNote"); if(nt) nt.textContent=ios()?d.iosN:d[DL?"dlMeta":"dlNote"];
+  var al=document.getElementById("alt"); if(al){ al.hidden=!(ios()&&DL); document.getElementById("altB").textContent=d.iosAlt; }
+  var c0=document.getElementById("c0n"); if(c0) c0.textContent=ios()?d.iosN:d.c0n;
+  var c0s=document.getElementById("c0s"); if(c0s) c0s.hidden=ios();
+  var c=document.querySelectorAll("[data-cta]");      /* the buttons promise a download only when there is one */
+  for(i=0;i<c.length;i++){ var k=c[i].getAttribute("data-cta");
+    if(k==="mini"){ c[i].textContent=ios()?d.miniI:d[DL?"mini":"miniW"]; continue; }
+    if(ios()){ asButton(c[i]); continue; }
+    c[i].textContent=d[k+(DL?"":"W")]; asLink(c[i],DL||"#get");
+  }
+  stick();
 }
+
+/* ==========================================================
+   MOBILE STICKY ACTION
+
+   The first button must have passed above the fixed header.
+   A button still below the viewport does not trigger the bar.
+
+   Suppress the sticky action when the download panel is
+   reached, including when it has scrolled above the viewport.
+   ========================================================== */
+
+var seenTop=true;
+var seenGet=false;
+
+function stick(){
+  var st=document.getElementById("stick");
+
+  if(st){
+    st.classList.toggle(
+      "on",
+      !!DL&&!ios()&&!seenTop&&!seenGet
+    );
+  }
+}
+
+/* ==========================================================
+   TRANSLATION APPLICATION
+   ========================================================== */
+
 function words(){
-  root.lang=lang; root.dir=lang==="he"?"rtl":"ltr";
-  var d=T[lang], n=document.querySelectorAll("[data-t]"), i, k;
-  for(i=0;i<n.length;i++){ k=n[i].getAttribute("data-t"); if(d[k]) n[i].textContent=d[k]; }
+
+  root.lang=lang;
+  root.dir=lang==="he"?"rtl":"ltr";
+
+  var d=T[lang];
+  var n=document.querySelectorAll("[data-t]");
+  var i,k;
+
+  for(i=0;i<n.length;i++){
+    k=n[i].getAttribute("data-t");
+    if(d[k]){
+      n[i].textContent=d[k];
+    }
+  }
+
   n=document.querySelectorAll("[data-alt]");
-  for(i=0;i<n.length;i++){ k=n[i].getAttribute("data-alt"); if(d[k]) n[i].alt=d[k]; }
+
+  for(i=0;i<n.length;i++){
+    k=n[i].getAttribute("data-alt");
+    if(d[k]){
+      n[i].alt=d[k];
+    }
+  }
+
   n=document.querySelectorAll("[data-a]");
-  for(i=0;i<n.length;i++) n[i].setAttribute("aria-label",d[n[i].getAttribute("data-a")]);
+
+  for(i=0;i<n.length;i++){
+    n[i].setAttribute(
+      "aria-label",
+      d[n[i].getAttribute("data-a")]
+    );
+  }
+
   n=document.querySelectorAll("#floors li");
-  for(i=0;i<n.length;i++) n[i].firstElementChild.setAttribute("aria-label",d["w"+(i+4)]);
-  document.getElementById("elements").setAttribute("aria-label",d.elements);
-  document.getElementById("floors").setAttribute("aria-label",d.arenas);
-  var lb=document.getElementById("lang"); lb.textContent=d.other; lb.setAttribute("lang",lang==="he"?"en":"he");
+
+  for(i=0;i<n.length;i++){
+    n[i].firstElementChild.setAttribute(
+      "aria-label",
+      d["w"+(i+4)]
+    );
+  }
+
+  document.getElementById("elements").setAttribute(
+    "aria-label",
+    d.elements
+  );
+
+  document.getElementById("floors").setAttribute(
+    "aria-label",
+    d.arenas
+  );
+
+  var file=document.querySelector(".file");
+
+  if(file){
+    file.setAttribute("aria-label",d.file);
+  }
+
+  var lb=document.getElementById("lang");
+
+  lb.textContent=d.other;
+  lb.setAttribute("lang",lang==="he"?"en":"he");
+  lb.hidden=false;
+
   dl();
+  platformPresentation();
 }
-/* ---------- roster: thirty real portraits from one sprite ---------- */
+
+/* ==========================================================
+   PRESENTATION ONLY
+   Existing iOS detection and share behavior remain unchanged.
+   ========================================================== */
+
+function platformPresentation(){
+
+  root.classList.toggle("ios-view",ios());
+
+  var title=document.querySelector("#get [data-t=gH]");
+
+  if(title){
+    title.textContent=ios()?T[lang].miniI:T[lang].gH;
+  }
+
+  var file=document.querySelector(".file");
+  var instructions=document.querySelector("#get .pr");
+  var description=document.querySelector("#get [data-t=gP]");
+  var build=document.querySelector(".build-line");
+
+  if(file){
+    file.hidden=ios();
+  }
+
+  if(instructions){
+    instructions.hidden=ios();
+  }
+
+  if(description){
+    description.hidden=ios();
+  }
+
+  if(build){
+    build.hidden=ios()||!DL;
+  }
+}
+
+/* ==========================================================
+   ROSTER: EXISTING PORTRAIT SPRITE
+   ========================================================== */
+
 (function(){
+
   var names="Brond Cinder Garrick Hale Ivara Kora Mirelle Moth Nerio Oriel Thalos Thistle Tolan Vael Vesk Zephra Bramwell Brine Dirge Lysa Magnar Orrin Quarra Solenne Grael Mabryn Malvoren Nocthel Ondine Ysolde".split(" ");
-  var order=[29,0,12,7,4,26,15,22,8,18,1,10,27,3,21,9,24,13,5,28,2,16,23,6,19,11,25,14,20,17], ul=document.getElementById("roster");
-  for(var i=0;ul&&i<order.length;i++){ var n=order[i], li=document.createElement("li"), im=document.createElement("i"), sp=document.createElement("span");
-    li.style.setProperty("--x",n%10); li.style.setProperty("--y",Math.floor(n/10)); li.setAttribute("lang","en");
-    im.setAttribute("role","img"); im.setAttribute("aria-label",names[n]); sp.textContent=names[n]; sp.setAttribute("aria-hidden","true");
-    li.appendChild(im); li.appendChild(sp); ul.appendChild(li); }
+
+  var order=[0,12,7,4,26,15,22,8,18,1,10,27,3,21,9,24,13,5,28,2,16,23,6,19,11,25,14,20,17];
+
+  var ul=document.getElementById("roster");
+
+  for(var i=0;ul&&i<order.length;i++){
+
+    var n=order[i];
+    var li=document.createElement("li");
+    var im=document.createElement("i");
+    var sp=document.createElement("span");
+
+    li.style.setProperty("--x",n%10);
+    li.style.setProperty("--y",Math.floor(n/10));
+    li.setAttribute("lang","en");
+
+    im.setAttribute("role","img");
+    im.setAttribute("aria-label",names[n]);
+
+    sp.textContent=names[n];
+    sp.setAttribute("aria-hidden","true");
+
+    li.appendChild(im);
+    li.appendChild(sp);
+    ul.appendChild(li);
+  }
+
 })();
+
 words();
-document.getElementById("lang").addEventListener("click",function(){
-  lang=lang==="he"?"en":"he"; try{localStorage.setItem("ma_lang",lang);}catch(e){} words();
+
+/* ==========================================================
+   ORIGINAL SHARE AND ANDROID OVERRIDE HANDLERS
+   ========================================================== */
+
+document.addEventListener("click",function(e){
+  var t=e.target&&e.target.closest?e.target.closest("#dl,[data-cta],#altB"):null; if(!t) return;
+  if(t.id==="altB"){ showAndroid=true; dl(); var g=document.getElementById("dl"); if(g) g.focus(); return; }
+  if(t.getAttribute("role")==="button"){ e.preventDefault(); share(t); }
 });
-/* ---------- side scrollers ---------- */
-var ar=document.querySelectorAll(".arrow");
-for(var j=0;j<ar.length;j++) ar[j].addEventListener("click",function(){
-  var el=document.getElementById(this.getAttribute("data-for")), go=+this.getAttribute("data-go")*(root.dir==="rtl"?-1:1);
-  if(el) el.scrollBy({left:go*el.clientWidth*.8,behavior:reduce?"auto":"smooth"}); });
-/* ---------- reveal on scroll, solid bar after the first screen ---------- */
-var rv=document.querySelectorAll(".rv"), bar=document.getElementById("bar"), q;
-if("IntersectionObserver" in window && !reduce){
-  var io=new IntersectionObserver(function(es){ for(var i=0;i<es.length;i++) if(es[i].isIntersecting){ es[i].target.classList.add("in"); io.unobserve(es[i].target); } },{rootMargin:"0px 0px -8% 0px",threshold:.08});
-  for(q=0;q<rv.length;q++) io.observe(rv[q]);
-} else { for(q=0;q<rv.length;q++) rv[q].classList.add("in"); }
-if("IntersectionObserver" in window){
-  new IntersectionObserver(function(es){ bar.classList.toggle("solid",!es[0].isIntersecting); },{rootMargin:"-70px 0px 0px 0px",threshold:.12}).observe(document.getElementById("top"));
+document.addEventListener("keydown",function(e){
+  if((e.key==="Enter"||e.key===" ")&&e.target&&e.target.getAttribute&&e.target.getAttribute("role")==="button"&&e.target.closest("#dl,[data-cta]")){ e.preventDefault(); share(e.target); }
+});
+
+/* Restore Android presentation after the existing override. */
+
+document.addEventListener("click",function(e){
+
+  var t=e.target&&e.target.closest?
+    e.target.closest("#altB"):null;
+
+  if(t){
+    platformPresentation();
+    requestLayoutUpdate();
+  }
+
+});
+
+/* ==========================================================
+   LANGUAGE SWITCH
+   ========================================================== */
+
+document.getElementById("lang").addEventListener("click",function(){
+
+  lang=lang==="he"?"en":"he";
+
+  try{
+    localStorage.setItem("ma_lang",lang);
+  }catch(e){}
+
+  words();
+
+  /*
+    Preserve an explicit language-link preference when one
+    was supplied, without adding a query string to every visit.
+  */
+
+  try{
+    var current=new URL(location.href);
+
+    if(current.searchParams.has("lang")){
+      current.searchParams.set("lang",lang);
+      history.replaceState(null,"",current.href);
+    }
+  }catch(e){}
+
+  requestLayoutUpdate();
+
+});
+
+/* ==========================================================
+   RESPONSIVE GALLERIES
+
+   Pages rather than an overflowing document.
+   Existing arrow attributes are retained.
+   Touch, keyboard and RTL navigation are supported.
+   ========================================================== */
+
+var galleries=[];
+
+function createGallery(id){
+
+  var list=document.getElementById(id);
+
+  if(!list){
+    return;
+  }
+
+  var section=list.closest("section");
+
+  var nav=section?
+    section.querySelector(".nav"):null;
+
+  if(!nav){
+    return;
+  }
+
+  var previous=nav.querySelector('[data-go="-1"]');
+  var next=nav.querySelector('[data-go="1"]');
+  var indicator=nav.querySelector(".page-indicator");
+
+  var items=Array.prototype.slice.call(list.children);
+
+  var page=0;
+  var perPage=1;
+  var pages=1;
+  var initialized=false;
+
+  function render(){
+
+    var start=page*perPage;
+    var end=start+perPage;
+
+    for(var i=0;i<items.length;i++){
+      items[i].hidden=i<start||i>=end;
+    }
+
+    nav.hidden=pages<=1;
+
+    previous.disabled=page<=0;
+    next.disabled=page>=pages-1;
+
+    if(indicator){
+      indicator.textContent=(page+1)+" / "+pages;
+    }
+
+    if(pages<=1){
+      list.removeAttribute("tabindex");
+    }
+    else{
+      list.setAttribute("tabindex","0");
+    }
+
+    requestLayoutUpdate();
+  }
+
+  function update(){
+
+    var css=getComputedStyle(list);
+
+    var newSize=parseInt(
+      css.getPropertyValue("--per-page"),
+      10
+    )||1;
+
+    if(initialized&&newSize===perPage){
+      return;
+    }
+
+    var firstVisible=page*perPage;
+
+    perPage=Math.max(1,newSize);
+    pages=Math.max(1,Math.ceil(items.length/perPage));
+
+    page=Math.min(
+      pages-1,
+      Math.floor(firstVisible/perPage)
+    );
+
+    initialized=true;
+    render();
+  }
+
+  function move(delta){
+
+    var newPage=Math.max(
+      0,
+      Math.min(pages-1,page+delta)
+    );
+
+    if(newPage===page){
+      return;
+    }
+
+    page=newPage;
+    render();
+  }
+
+  previous.addEventListener("click",function(){
+    move(-1);
+  });
+
+  next.addEventListener("click",function(){
+    move(1);
+  });
+
+  list.addEventListener("keydown",function(e){
+
+    if(e.altKey||e.ctrlKey||e.metaKey||pages<=1){
+      return;
+    }
+
+    if(e.key==="ArrowRight"){
+      e.preventDefault();
+      list.focus();
+      move(root.dir==="rtl"?-1:1);
+    }
+
+    if(e.key==="ArrowLeft"){
+      e.preventDefault();
+      list.focus();
+      move(root.dir==="rtl"?1:-1);
+    }
+
+    if(e.key==="Home"){
+      e.preventDefault();
+      page=0;
+      list.focus();
+      render();
+    }
+
+    if(e.key==="End"){
+      e.preventDefault();
+      page=pages-1;
+      list.focus();
+      render();
+    }
+
+  });
+
+  var startX=0;
+  var startY=0;
+  var tracking=false;
+  var suppressClickUntil=0;
+
+  list.addEventListener("touchstart",function(e){
+
+    if(e.touches.length!==1||pages<=1){
+      tracking=false;
+      return;
+    }
+
+    tracking=true;
+    startX=e.touches[0].clientX;
+    startY=e.touches[0].clientY;
+
+  },{passive:true});
+
+  list.addEventListener("touchcancel",function(){
+    tracking=false;
+  },{passive:true});
+
+  list.addEventListener("touchend",function(e){
+
+    if(!tracking||!e.changedTouches.length){
+      return;
+    }
+
+    tracking=false;
+
+    var dx=e.changedTouches[0].clientX-startX;
+    var dy=e.changedTouches[0].clientY-startY;
+
+    if(Math.abs(dx)<48){
+      return;
+    }
+
+    if(Math.abs(dx)<Math.abs(dy)*1.45){
+      return;
+    }
+
+    suppressClickUntil=Date.now()+400;
+
+    var delta=dx<0?1:-1;
+
+    if(root.dir==="rtl"){
+      delta=-delta;
+    }
+
+    move(delta);
+
+  },{passive:true});
+
+  list.addEventListener("click",function(e){
+
+    if(Date.now()<suppressClickUntil){
+      e.preventDefault();
+      e.stopPropagation();
+    }
+
+  },true);
+
+  galleries.push({
+    update:update
+  });
+
+  update();
 }
+
+/* ==========================================================
+   HEADER AND STICKY POSITION
+   ========================================================== */
+
+var bar=document.getElementById("bar");
+var firstCTA=document.querySelector("[data-cta=cta0]");
+var downloadPanel=document.querySelector("#get .panel");
+var layoutScheduled=false;
+
+function updateLayout(){
+
+  layoutScheduled=false;
+
+  if(bar){
+    bar.classList.toggle("solid",window.scrollY>24);
+  }
+
+  if(!firstCTA||!downloadPanel){
+    return;
+  }
+
+  var topRect=firstCTA.getBoundingClientRect();
+  var getRect=downloadPanel.getBoundingClientRect();
+
+  var headerBottom=bar?
+    bar.getBoundingClientRect().bottom:0;
+
+  var viewportHeight=
+    window.innerHeight||
+    document.documentElement.clientHeight;
+
+  /*
+    If the CTA is below the visitor, do not show a duplicate.
+    Show the sticky control only after scrolling past it.
+  */
+
+  seenTop=topRect.bottom>headerBottom;
+
+  /*
+    Once the final panel enters the viewport, its own CTA is
+    the primary action. Do not re-show the bar below it.
+  */
+
+  seenGet=getRect.top<viewportHeight-12;
+
+  stick();
+}
+
+function requestLayoutUpdate(){
+
+  if(layoutScheduled){
+    return;
+  }
+
+  layoutScheduled=true;
+
+  if(window.requestAnimationFrame){
+    window.requestAnimationFrame(updateLayout);
+  }
+  else{
+    setTimeout(updateLayout,16);
+  }
+}
+
+createGallery("beats");
+createGallery("roster");
+createGallery("realms");
+
+window.addEventListener(
+  "scroll",
+  requestLayoutUpdate,
+  {passive:true}
+);
+
+window.addEventListener("resize",function(){
+
+  for(var i=0;i<galleries.length;i++){
+    galleries[i].update();
+  }
+
+  requestLayoutUpdate();
+
+},{passive:true});
+
+window.addEventListener(
+  "orientationchange",
+  requestLayoutUpdate,
+  {passive:true}
+);
+
+window.addEventListener(
+  "pageshow",
+  requestLayoutUpdate
+);
+
+window.addEventListener(
+  "load",
+  requestLayoutUpdate
+);
+
+document.addEventListener(
+  "toggle",
+  requestLayoutUpdate,
+  true
+);
+
+if(document.fonts&&document.fonts.ready){
+  document.fonts.ready.then(requestLayoutUpdate);
+}
+
+if("ResizeObserver" in window){
+
+  var resizeObserver=new ResizeObserver(function(){
+    requestLayoutUpdate();
+  });
+
+  var main=document.querySelector("main");
+
+  if(main){
+    resizeObserver.observe(main);
+  }
+}
+
+requestLayoutUpdate();
+
 })();
 </script>
+
 <script>
 /* visit counting (GoatCounter, no cookies) + one event per tap on a download button */
 (function(){
   function hit(name){ try{ if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:name,title:name,event:true}); }catch(e){} }
   document.addEventListener("click",function(e){
     var a=e.target&&e.target.closest?e.target.closest("a"):null; if(!a) return;
-    if(a.id==="dl"&&a.getAttribute("href")) hit("download-apk");
-    else if(a.hasAttribute("data-cta")) hit("cta-"+a.getAttribute("data-cta"));
+    var h=a.getAttribute("href")||"";
+    if(a.hasAttribute("data-cta")) hit("cta-"+a.getAttribute("data-cta"));
+    if((a.id==="dl"||a.hasAttribute("data-cta"))&&h.indexOf("http")===0) hit("download-apk");
   });
 })();
 </script>
 <script data-goatcounter="https://monsterarena.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-</body></html>
+</body>
+</html>
